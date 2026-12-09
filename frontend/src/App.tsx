@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import {
   FileText,
   Stethoscope,
@@ -273,6 +274,7 @@ export const App: React.FC = () => {
         record={reportData ? reportData.record : null}
       />
 
+      <Analytics />
     </div>
   );
 };
