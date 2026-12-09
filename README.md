@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://medlens-ai-iota.vercel.app/">
-    <img src="docs/screenshots/medlens-ai-live.png" alt="Screenshot of the live MedLens AI application" width="480">
+    <img src="https://image.thum.io/get/width/900/crop/560/wait/5/https://medlens-ai-iota.vercel.app/" alt="MedLens AI live website preview" width="100%">
   </a>
 </p>
 
