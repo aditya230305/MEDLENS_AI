@@ -1,267 +1,276 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  FileText, 
-  Stethoscope, 
-  HeartHandshake, 
-  Table, 
-  ShieldCheck, 
-  MessageSquare, 
-  BarChart2, 
-  Sparkles,
+import React, { useRef, useState } from 'react';
+import {
+  FileText,
+  Stethoscope,
+  HeartHandshake,
+  Table,
+  ShieldCheck,
+  MessageSquare,
   AlertCircle
 } from 'lucide-react';
 
 import { Header } from './components/Header';
+import { LandingIntro } from './components/LandingIntro';
 import { DisclaimerBanner } from './components/DisclaimerBanner';
 import { FileUploader } from './components/FileUploader';
-import { PipelineStepper } from './components/PipelineStepper';
 import { EntityTable } from './components/EntityTable';
 import { StructuredSummary } from './components/StructuredSummary';
 import { PatientExplanation } from './components/PatientExplanation';
 import { GuardrailReport } from './components/GuardrailReport';
 import { QAChatDrawer } from './components/QAChatDrawer';
-import { EvaluationModal } from './components/EvaluationModal';
 
-import { 
-  ProcessReportResponse, 
-  SystemHealthResponse 
-} from './types';
+import { ProcessReportResponse } from './types';
 
 type ActiveTab = 'summary' | 'explanation' | 'entities' | 'guardrail';
 
+const BACKEND_STARTUP_TIMEOUT_MS = 90_000;
+const BACKEND_HEALTH_REQUEST_TIMEOUT_MS = 10_000;
+const BACKEND_RETRY_DELAY_MS = 4_000;
+
+const getApiError = async (response: Response, action: string): Promise<Error> => {
+  const responseText = await response.text();
+  let detail = '';
+
+  if (responseText) {
+    try {
+      const body = JSON.parse(responseText);
+      if (typeof body.detail === 'string') {
+        detail = body.detail;
+      } else if (typeof body.message === 'string') {
+        detail = body.message;
+      }
+    } catch {
+      if (!responseText.trimStart().startsWith('<')) {
+        detail = responseText.trim().slice(0, 300);
+      }
+    }
+  }
+
+  const statusText = response.statusText ? ` ${response.statusText}` : '';
+  return new Error(
+    `${action} (HTTP ${response.status}${statusText})${detail ? `: ${detail}` : ''}`
+  );
+};
+
+const waitFor = (milliseconds: number) =>
+  new Promise((resolve) => window.setTimeout(resolve, milliseconds));
+
 export const App: React.FC = () => {
-  const [health, setHealth] = useState<SystemHealthResponse | null>(null);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
-  const [currentStage, setCurrentStage] = useState<number>(0);
-  const [reportData, setReportData] = useState<ProcessReportResponse | null>(null);
+  const [isBackendStarting, setIsBackendStarting] = useState<boolean>(false);
+  const [report, setReport] = useState<{ data: ProcessReportResponse; version: number } | null>(null);
+  const reportData = report?.data;
   const [activeTab, setActiveTab] = useState<ActiveTab>('summary');
   const [isQADrawerOpen, setIsQADrawerOpen] = useState<boolean>(false);
-  const [isEvaluationOpen, setIsEvaluationOpen] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  // Load system health on mount
-  useEffect(() => {
-    fetchHealth();
-    // Auto-load first sample report on load for instant demo
-    handleSelectSample('Sample_Diabetic_Lipid_Panel.pdf');
-  }, []);
+  const requestInProgress = useRef(false);
+  const reportOutput = useRef<HTMLDivElement>(null);
 
-  const fetchHealth = async () => {
+  const waitForBackend = async () => {
+    const deadline = Date.now() + BACKEND_STARTUP_TIMEOUT_MS;
+    let lastError = 'The backend did not respond.';
+    setIsBackendStarting(true);
+
     try {
-      const res = await fetch('/api/health');
-      if (res.ok) {
-        const data = await res.json();
-        setHealth(data);
+      while (Date.now() < deadline) {
+        const controller = new AbortController();
+        const timeout = window.setTimeout(
+          () => controller.abort(),
+          Math.min(BACKEND_HEALTH_REQUEST_TIMEOUT_MS, deadline - Date.now())
+        );
+
+        try {
+          const res = await fetch('/api/health', {
+            cache: 'no-store',
+            signal: controller.signal
+          });
+
+          if (res.ok) {
+            await res.json();
+            return;
+          }
+
+          lastError = (await getApiError(res, 'Backend health check failed')).message;
+        } catch (err) {
+          lastError = err instanceof Error ? err.message : String(err);
+        } finally {
+          window.clearTimeout(timeout);
+        }
+
+        const remaining = deadline - Date.now();
+        if (remaining > 0) {
+          await waitFor(Math.min(BACKEND_RETRY_DELAY_MS, remaining));
+        }
       }
-    } catch (err) {
-      console.warn('Backend not yet reachable on /api/health');
+    } finally {
+      setIsBackendStarting(false);
     }
+
+    throw new Error(
+      `The backend did not become ready within 90 seconds. ${lastError}`
+    );
   };
 
-  const simulatePipelineStages = async () => {
+  const processReport = async (url: string, body?: FormData) => {
+    if (requestInProgress.current) return;
+    requestInProgress.current = true;
     setIsProcessing(true);
     setErrorMsg(null);
-    setCurrentStage(1);
-    await new Promise((r) => setTimeout(r, 150));
-    setCurrentStage(2);
-    await new Promise((r) => setTimeout(r, 150));
-    setCurrentStage(3);
-    await new Promise((r) => setTimeout(r, 150));
-    setCurrentStage(4);
-    await new Promise((r) => setTimeout(r, 150));
-    setCurrentStage(5);
-    await new Promise((r) => setTimeout(r, 200));
-    setCurrentStage(6);
-  };
+    setIsQADrawerOpen(false);
 
-  const handleSelectSample = async (sampleFilename: string) => {
     try {
-      simulatePipelineStages();
-      const res = await fetch(`/api/process-sample/${sampleFilename}`, {
-        method: 'POST'
-      });
+      await waitForBackend();
+      const response = await fetch(url, { method: 'POST', body });
+      if (!response.ok) throw await getApiError(response, 'Unable to analyze the report');
 
-      if (!res.ok) {
-        throw new Error(`Failed to process sample report: ${res.statusText}`);
-      }
-
-      const data: ProcessReportResponse = await res.json();
-      setReportData(data);
-      setCurrentStage(7); // Completed
-    } catch (err: any) {
-      setErrorMsg(err.message || 'Error processing sample report');
+      const data: ProcessReportResponse = await response.json();
+      setReport((previous) => ({ data, version: (previous?.version ?? 0) + 1 }));
+      setActiveTab('summary');
+    } catch (error) {
+      setErrorMsg(error instanceof Error ? error.message : 'Unable to analyze the report');
     } finally {
+      requestInProgress.current = false;
       setIsProcessing(false);
+      window.requestAnimationFrame(() => reportOutput.current?.focus());
     }
   };
 
-  const handleFileUpload = async (file: File) => {
-    try {
-      simulatePipelineStages();
-      const formData = new FormData();
-      formData.append('file', file);
-
-      const res = await fetch('/api/process-upload', {
-        method: 'POST',
-        body: formData
-      });
-
-      if (!res.ok) {
-        throw new Error(`Upload processing failed: ${res.statusText}`);
-      }
-
-      const data: ProcessReportResponse = await res.json();
-      setReportData(data);
-      setCurrentStage(7);
-    } catch (err: any) {
-      setErrorMsg(err.message || 'Error processing uploaded file');
-    } finally {
-      setIsProcessing(false);
-    }
+  const handleFileUpload = (file: File) => {
+    const body = new FormData();
+    body.append('file', file);
+    void processReport('/api/process-upload', body);
   };
 
   return (
-    <div className="medlens-dashboard min-h-screen flex flex-col bg-slate-50 text-slate-900 pb-16">
-      
-      {/* Navigation Header */}
-      <Header 
-        health={health} 
-        onOpenEvaluation={() => setIsEvaluationOpen(true)} 
-      />
+    <div className="medlens-dashboard" id="top">
+      <Header hasReport={Boolean(reportData)} onAsk={() => setIsQADrawerOpen(true)} />
 
-      <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-7 space-y-6">
-        
-        {/* Mandatory Medical Disclaimer Banner */}
-        <DisclaimerBanner />
-
-        {/* File Ingestion & Sample Picker */}
-        <FileUploader
-          onFileUpload={handleFileUpload}
-          onSelectSample={handleSelectSample}
-          isProcessing={isProcessing}
-          currentFilename={reportData?.file_name}
-        />
-
-        {/* Live Modular Pipeline Stepper */}
-        <PipelineStepper
-          currentStage={currentStage}
-          latencies={reportData?.latencies}
-          isProcessing={isProcessing}
-        />
-
-        {/* Error Alert */}
-        {errorMsg && (
-          <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-center gap-2">
-            <AlertCircle className="w-5 h-5 text-rose-600 flex-shrink-0" />
-            <span>{errorMsg}</span>
+      <main className="site-container site-main">
+        <LandingIntro />
+        <section className="report-workspace" id="workspace" aria-labelledby="workspace-title">
+          <div className="workspace-heading">
+            <h2 id="workspace-title">Report workspace</h2>
+            <p>Upload your lab report or explore an example.</p>
           </div>
-        )}
+          <FileUploader
+            onFileUpload={handleFileUpload}
+            onSelectSample={(filename) => void processReport(`/api/process-sample/${encodeURIComponent(filename)}`)}
+            isProcessing={isProcessing}
+            isBackendStarting={isBackendStarting}
+            currentFilename={reportData?.file_name}
+          />
+          <DisclaimerBanner />
+        </section>
 
-        {/* Report Results Dashboard */}
-        {reportData && (
-          <div className="space-y-4">
-            
-            {/* Tab Navigation Header & Interactive Q&A Trigger */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-b border-slate-200 pb-2">
-              
-              <div className="flex items-center gap-2 overflow-x-auto pb-1">
-                <button
-                  onClick={() => setActiveTab('summary')}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                    activeTab === 'summary'
-                      ? 'bg-blue-600 text-white shadow-sm'
-                      : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
-                  }`}
-                >
-                  <Stethoscope className="w-4 h-4" />
-                  <span>Structured Summary</span>
-                </button>
+        <div className="report-output" ref={reportOutput} tabIndex={-1} aria-label="Report analysis">
+          {errorMsg && (
+            <div role="alert" className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-center gap-2">
+              <AlertCircle className="w-5 h-5 text-rose-600 flex-shrink-0" />
+              <span>{errorMsg}</span>
+            </div>
+          )}
+
+          {reportData && (
+            <section id="results" className="results-panel space-y-4" aria-labelledby="results-title">
+              <div className="results-heading">
+                <span className="workflow-icon"><FileText size={21} aria-hidden="true" /></span>
+                <div><h2 id="results-title">Report results</h2><p>{reportData.file_name}</p></div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-b border-slate-200 pb-2">
+
+                <div className="flex flex-wrap items-center gap-2 pb-1">
+                  <button
+                    onClick={() => setActiveTab('summary')}
+                    aria-pressed={activeTab === 'summary'}
+                    className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                      activeTab === 'summary'
+                        ? 'bg-blue-600 text-white shadow-sm'
+                        : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+                    }`}
+                  >
+                    <Stethoscope className="w-4 h-4" />
+                    <span>Overview</span>
+                  </button>
+
+                  <button
+                    onClick={() => setActiveTab('explanation')}
+                    aria-pressed={activeTab === 'explanation'}
+                    className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                      activeTab === 'explanation'
+                        ? 'bg-blue-600 text-white shadow-sm'
+                        : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+                    }`}
+                  >
+                    <HeartHandshake className="w-4 h-4" />
+                    <span>Plain-language guide</span>
+                  </button>
+
+                  <button
+                    onClick={() => setActiveTab('entities')}
+                    aria-pressed={activeTab === 'entities'}
+                    className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                      activeTab === 'entities'
+                        ? 'bg-blue-600 text-white shadow-sm'
+                        : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+                    }`}
+                  >
+                    <Table className="w-4 h-4" />
+                    <span>Test values ({reportData.record.tests.length})</span>
+                  </button>
+
+                  <button
+                    onClick={() => setActiveTab('guardrail')}
+                    aria-pressed={activeTab === 'guardrail'}
+                    className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                      activeTab === 'guardrail'
+                        ? 'bg-blue-600 text-white shadow-sm'
+                        : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+                    }`}
+                  >
+                    <ShieldCheck className="w-4 h-4" />
+                    <span>Accuracy checks</span>
+                  </button>
+                </div>
 
                 <button
-                  onClick={() => setActiveTab('explanation')}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                    activeTab === 'explanation'
-                      ? 'bg-emerald-600 text-white shadow-sm'
-                      : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
-                  }`}
+                  onClick={() => setIsQADrawerOpen(true)}
+                  className="flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md shadow-blue-500/20 transition-all hover:scale-[1.02]"
                 >
-                  <HeartHandshake className="w-4 h-4" />
-                  <span>Patient Plain Guide</span>
-                </button>
-
-                <button
-                  onClick={() => setActiveTab('entities')}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                    activeTab === 'entities'
-                      ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
-                  }`}
-                >
-                  <Table className="w-4 h-4" />
-                  <span>Extracted Entities ({reportData.record.tests.length})</span>
-                </button>
-
-                <button
-                  onClick={() => setActiveTab('guardrail')}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                    activeTab === 'guardrail'
-                      ? 'bg-amber-600 text-white shadow-sm'
-                      : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
-                  }`}
-                >
-                  <ShieldCheck className="w-4 h-4" />
-                  <span>Fact Guardrail ({reportData.validation.factual_consistency_score.toFixed(0)}%)</span>
+                  <MessageSquare className="w-4 h-4" />
+                  <span>Ask about this report</span>
                 </button>
               </div>
 
-              {/* Ask Question Floating Action Button */}
-              <button
-                onClick={() => setIsQADrawerOpen(true)}
-                className="flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md shadow-blue-500/20 transition-all hover:scale-[1.02]"
-              >
-                <MessageSquare className="w-4 h-4" />
-                <span>Ask Q&A About Report</span>
-              </button>
-            </div>
+              <div className="pt-2">
+                {activeTab === 'summary' && (
+                  <StructuredSummary summaryText={reportData.structured_summary} />
+                )}
 
-            {/* Tab Views */}
-            <div className="pt-2">
-              {activeTab === 'summary' && (
-                <StructuredSummary summaryText={reportData.structured_summary} />
-              )}
+                {activeTab === 'explanation' && (
+                  <PatientExplanation explanationText={reportData.patient_explanation} />
+                )}
 
-              {activeTab === 'explanation' && (
-                <PatientExplanation explanationText={reportData.patient_explanation} />
-              )}
+                {activeTab === 'entities' && (
+                  <EntityTable record={reportData.record} />
+                )}
 
-              {activeTab === 'entities' && (
-                <EntityTable record={reportData.record} />
-              )}
+                {activeTab === 'guardrail' && (
+                  <GuardrailReport validation={reportData.validation} />
+                )}
+              </div>
 
-              {activeTab === 'guardrail' && (
-                <GuardrailReport validation={reportData.validation} />
-              )}
-            </div>
-
-          </div>
-        )}
-
+            </section>
+          )}
+        </div>
       </main>
 
-      {/* Interactive RAG Q&A Drawer */}
       <QAChatDrawer
+        key={report?.version}
         isOpen={isQADrawerOpen}
         onClose={() => setIsQADrawerOpen(false)}
         record={reportData ? reportData.record : null}
-      />
-
-      {/* Viva Evaluation & Latency Modal */}
-      <EvaluationModal
-        isOpen={isEvaluationOpen}
-        onClose={() => setIsEvaluationOpen(false)}
-        latencies={reportData?.latencies}
-        activeReportName={reportData?.file_name}
-        guardrailScore={reportData?.validation?.factual_consistency_score}
       />
 
     </div>

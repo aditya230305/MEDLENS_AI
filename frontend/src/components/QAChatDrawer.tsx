@@ -106,11 +106,12 @@ export const QAChatDrawer: React.FC<QAChatDrawerProps> = ({ isOpen, onClose, rec
           </div>
           <div>
             <h3 className="text-sm font-bold text-slate-900">MedLens Q&A Assistant</h3>
-            <span className="text-[11px] text-slate-500">RAG Grounded in your report</span>
+            <span className="text-[11px] text-slate-500">Answers based on your report</span>
           </div>
         </div>
         <button
           onClick={onClose}
+          aria-label="Close report assistant"
           className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200 transition-colors"
         >
           <X className="w-5 h-5" />

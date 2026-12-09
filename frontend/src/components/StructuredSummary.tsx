@@ -87,16 +87,13 @@ export const StructuredSummary: React.FC<StructuredSummaryProps> = ({ summaryTex
   };
 
   return (
-    <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
-      <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
+    <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm relative">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4 border-b border-slate-100 pb-3">
         <div className="flex items-center gap-2">
           <Stethoscope className="w-5 h-5 text-blue-600" />
           <h2 className="text-base font-bold text-slate-900">
-            Structured Clinical Summary
+            Report overview
           </h2>
-          <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
-            Physician / Clinical Grade
-          </span>
         </div>
 
         <button
