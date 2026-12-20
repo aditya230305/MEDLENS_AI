@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import {
   FileText,
@@ -21,12 +21,15 @@ import { GuardrailReport } from './components/GuardrailReport';
 import { QAChatDrawer } from './components/QAChatDrawer';
 
 import { ProcessReportResponse } from './types';
+import { savedSamples } from './samples';
 
 type ActiveTab = 'summary' | 'explanation' | 'entities' | 'guardrail';
 
 const BACKEND_STARTUP_TIMEOUT_MS = 90_000;
 const BACKEND_HEALTH_REQUEST_TIMEOUT_MS = 10_000;
 const BACKEND_RETRY_DELAY_MS = 4_000;
+const BACKEND_KEEPALIVE_MS = 5 * 60_000;
+const ANALYSIS_TIMEOUT_MS = 120_000;
 
 const getApiError = async (response: Response, action: string): Promise<Error> => {
   const responseText = await response.text();
@@ -59,13 +62,47 @@ const waitFor = (milliseconds: number) =>
 export const App: React.FC = () => {
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
   const [isBackendStarting, setIsBackendStarting] = useState<boolean>(false);
-  const [report, setReport] = useState<{ data: ProcessReportResponse; version: number } | null>(null);
+  const [report, setReport] = useState<{ data: ProcessReportResponse; version: number; saved: boolean } | null>(null);
   const reportData = report?.data;
   const [activeTab, setActiveTab] = useState<ActiveTab>('summary');
   const [isQADrawerOpen, setIsQADrawerOpen] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
+  const [serviceStatus, setServiceStatus] = useState<'checking' | 'ready' | 'unavailable'>('checking');
   const requestInProgress = useRef(false);
+
+  useEffect(() => {
+    let stopped = false;
+    let controller: AbortController | null = null;
+    const warmBackend = async () => {
+      if (stopped || controller || document.visibilityState !== 'visible' || requestInProgress.current) return;
+      controller = new AbortController();
+      const timeout = window.setTimeout(() => controller?.abort(), BACKEND_HEALTH_REQUEST_TIMEOUT_MS);
+      try {
+        const response = await fetch('/api/health', { cache: 'no-store', signal: controller.signal });
+        if (!response.ok) throw new Error('Backend unavailable');
+        const health = await response.json();
+        if (!stopped) setServiceStatus(health.status === 'ok' || health.status === 'healthy' ? 'ready' : 'unavailable');
+      } catch {
+        if (!stopped) setServiceStatus('unavailable');
+      } finally {
+        clearTimeout(timeout);
+        controller = null;
+      }
+    };
+    void warmBackend();
+    const retry = window.setTimeout(warmBackend, 45_000);
+    const interval = window.setInterval(warmBackend, BACKEND_KEEPALIVE_MS);
+    document.addEventListener('visibilitychange', warmBackend);
+    return () => {
+      stopped = true;
+      clearTimeout(retry);
+      clearInterval(interval);
+      controller?.abort();
+      document.removeEventListener('visibilitychange', warmBackend);
+    };
+  }, []);
+
   const reportOutput = useRef<HTMLDivElement>(null);
 
   const waitForBackend = async () => {
@@ -88,7 +125,9 @@ export const App: React.FC = () => {
           });
 
           if (res.ok) {
-            await res.json();
+            const health = await res.json();
+            if (health.status !== 'ok' && health.status !== 'healthy') throw new Error('Backend is not ready');
+            setServiceStatus('ready');
             return;
           }
 
@@ -113,7 +152,20 @@ export const App: React.FC = () => {
     );
   };
 
-  const processReport = async (url: string, body?: FormData) => {
+  const displayReport = (data: ProcessReportResponse, saved: boolean) => {
+    setReport(previous => ({ data, saved, version: (previous?.version ?? 0) + 1 }));
+    setActiveTab('summary');
+    setIsQADrawerOpen(false);
+    window.requestAnimationFrame(() => reportOutput.current?.focus());
+  };
+
+  const openSample = (filename: string) => {
+    if (requestInProgress.current) return;
+    setErrorMsg(null);
+    displayReport(savedSamples[filename], true);
+  };
+
+  const processReport = async (url: string, body?: FormData, sampleFilename?: string) => {
     if (requestInProgress.current) return;
     requestInProgress.current = true;
     setIsProcessing(true);
@@ -122,14 +174,26 @@ export const App: React.FC = () => {
 
     try {
       await waitForBackend();
-      const response = await fetch(url, { method: 'POST', body });
-      if (!response.ok) throw await getApiError(response, 'Unable to analyze the report');
-
-      const data: ProcessReportResponse = await response.json();
-      setReport((previous) => ({ data, version: (previous?.version ?? 0) + 1 }));
-      setActiveTab('summary');
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), ANALYSIS_TIMEOUT_MS);
+      try {
+        const response = await fetch(url, { method: 'POST', body, signal: controller.signal });
+        if (!response.ok) throw await getApiError(response, 'Unable to analyze the report');
+        const data: ProcessReportResponse = await response.json();
+        if (!data.success) throw new Error('Analysis did not complete');
+        displayReport(data, false);
+      } finally {
+        clearTimeout(timeout);
+      }
     } catch (error) {
-      setErrorMsg(error instanceof Error ? error.message : 'Unable to analyze the report');
+      console.warn('Report analysis failed', error);
+      setServiceStatus('unavailable');
+      if (sampleFilename) {
+        displayReport(savedSamples[sampleFilename], true);
+        setErrorMsg('Live analysis is unavailable. The saved sample is ready to explore below.');
+      } else {
+        setErrorMsg('Live analysis could not complete. Try again once the service is available, or open a saved sample from the library.');
+      }
     } finally {
       requestInProgress.current = false;
       setIsProcessing(false);
@@ -156,7 +220,8 @@ export const App: React.FC = () => {
           </div>
           <FileUploader
             onFileUpload={handleFileUpload}
-            onSelectSample={(filename) => void processReport(`/api/process-sample/${encodeURIComponent(filename)}`)}
+            onSelectSample={openSample}
+            serviceStatus={serviceStatus}
             isProcessing={isProcessing}
             isBackendStarting={isBackendStarting}
             currentFilename={reportData?.file_name}
@@ -174,6 +239,14 @@ export const App: React.FC = () => {
 
           {reportData && (
             <section id="results" className="results-panel space-y-4" aria-labelledby="results-title">
+              {report?.saved && (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-blue-50 border border-blue-200 p-3 text-sm text-blue-900">
+                  <span><strong>Saved sample analysis.</strong> Generated from the bundled sample PDF using the local MedLens engine. Ready without the live service.</span>
+                  <button className="site-button secondary" disabled={isProcessing} onClick={() => void processReport(`/api/process-sample/${encodeURIComponent(reportData.file_name)}`, undefined, reportData.file_name)}>
+                    Run live analysis
+                  </button>
+                </div>
+              )}
               <div className="results-heading">
                 <span className="workflow-icon"><FileText size={21} aria-hidden="true" /></span>
                 <div><h2 id="results-title">Report results</h2><p>{reportData.file_name}</p></div>
@@ -272,6 +345,7 @@ export const App: React.FC = () => {
         isOpen={isQADrawerOpen}
         onClose={() => setIsQADrawerOpen(false)}
         record={reportData ? reportData.record : null}
+        savedSample={report?.saved ?? false}
       />
 
       <Analytics />

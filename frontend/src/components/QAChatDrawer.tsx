@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { MessageSquare, X, Send, Bot, User, Sparkles, BookOpen, ChevronDown, ChevronUp } from 'lucide-react';
 import { StructuredMedicalRecord, KnowledgeChunk } from '../types';
+import { answerSavedQuestion, savedQuestions } from '../samples';
 
 interface Message {
   id: string;
@@ -13,14 +14,15 @@ interface QAChatDrawerProps {
   isOpen: boolean;
   onClose: () => void;
   record: StructuredMedicalRecord | null;
+  savedSample?: boolean;
 }
 
-export const QAChatDrawer: React.FC<QAChatDrawerProps> = ({ isOpen, onClose, record }) => {
+export const QAChatDrawer: React.FC<QAChatDrawerProps> = ({ isOpen, onClose, record, savedSample = false }) => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 'welcome',
       sender: 'assistant',
-      text: "Hello! I am your MedLens Assistant. Ask me any questions about your uploaded lab results, normal ranges, or clinical terms, and I'll answer using grounded medical references."
+      text: savedSample ? "You can explore this saved report using the three questions below. They use the extracted results directly and work when the live AI service is unavailable." : "Hello! I am your MedLens Assistant. Ask me any questions about your uploaded lab results, normal ranges, or clinical terms, and I'll answer using grounded medical references."
     }
   ]);
   const [input, setInput] = useState('');
@@ -31,7 +33,8 @@ export const QAChatDrawer: React.FC<QAChatDrawerProps> = ({ isOpen, onClose, rec
 
   const handleSend = async (questionText?: string) => {
     const q = (questionText || input).trim();
-    if (!q || !record) return;
+    if (!q || !record || loading) return;
+    if (savedSample && !savedQuestions.includes(q)) return;
 
     const userMsg: Message = {
       id: Date.now().toString(),
@@ -41,11 +44,22 @@ export const QAChatDrawer: React.FC<QAChatDrawerProps> = ({ isOpen, onClose, rec
 
     setMessages((prev) => [...prev, userMsg]);
     setInput('');
+    if (savedSample) {
+      setMessages(prev => [...prev, {
+        id: userMsg.id + '-saved',
+        sender: 'assistant',
+        text: answerSavedQuestion(q, record)
+      }]);
+      return;
+    }
     setLoading(true);
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 60_000);
 
     try {
       const res = await fetch('/api/qa', {
         method: 'POST',
+        signal: controller.signal,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           question: q,
@@ -69,10 +83,11 @@ export const QAChatDrawer: React.FC<QAChatDrawerProps> = ({ isOpen, onClose, rec
       const errorMsg: Message = {
         id: (Date.now() + 1).toString(),
         sender: 'assistant',
-        text: `Error processing question: ${err.message || 'Please check backend server'}`
+        text: 'The live AI service is unavailable. Please try again shortly.'
       };
       setMessages((prev) => [...prev, errorMsg]);
     } finally {
+      clearTimeout(timeout);
       setLoading(false);
     }
   };
@@ -80,6 +95,7 @@ export const QAChatDrawer: React.FC<QAChatDrawerProps> = ({ isOpen, onClose, rec
   // Quick suggestion chips based on report's abnormal parameters
   const getSuggestions = () => {
     if (!record || record.tests.length === 0) return [];
+    if (savedSample) return savedQuestions;
     const suggestions: string[] = [];
 
     if (record.abnormal_tests.length > 0) {
@@ -106,7 +122,7 @@ export const QAChatDrawer: React.FC<QAChatDrawerProps> = ({ isOpen, onClose, rec
           </div>
           <div>
             <h3 className="text-sm font-bold text-slate-900">MedLens Q&A Assistant</h3>
-            <span className="text-[11px] text-slate-500">Answers based on your report</span>
+            <span className="text-[11px] text-slate-500">{savedSample ? 'Saved report questions' : 'Answers based on your report'}</span>
           </div>
         </div>
         <button
@@ -207,7 +223,7 @@ export const QAChatDrawer: React.FC<QAChatDrawerProps> = ({ isOpen, onClose, rec
 
       {/* Input Form */}
       <div className="p-3 border-t border-slate-200 bg-white">
-        <form
+        {savedSample ? <p className="text-xs text-slate-600">Select a question above. Run live analysis to enable free-form AI questions.</p> : <form
           onSubmit={(e) => {
             e.preventDefault();
             handleSend();
@@ -229,7 +245,7 @@ export const QAChatDrawer: React.FC<QAChatDrawerProps> = ({ isOpen, onClose, rec
           >
             <Send className="w-4 h-4" />
           </button>
-        </form>
+        </form>}
       </div>
 
     </div>

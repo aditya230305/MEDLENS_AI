@@ -1,0 +1,341 @@
+{
+  "success": true,
+  "file_name": "Sample_Comprehensive_Normal_Checkup.pdf",
+  "file_type": "digital_pdf",
+  "extraction_method": "direct_digital_extraction (pdfplumber/pypdf)",
+  "ocr_applied": false,
+  "page_count": 1,
+  "raw_text_snippet": "--- Page 1 ---\n\nPatient Name: David Miller | Patient ID: PT-2026-1055 | Age / Gender: 35 Years / Male\nReferred By: Dr. Kevin Adams, MD | Collection Date: 2026-09-22 | Report Date: 2026-09-22\n\nTest Name / Parameter | Result | Units | Normal Reference\nInterval | Status Flag\nHemoglobin (Hb) | 15.2 | g/dL | 13.0 - 17.0 | NORMAL\nWhite Blood Cell Count (WBC / TLC) | 7200 | /cumm | 4000 - 11000 | NORMAL\nPlatelet Count | 260 | x10^3/uL | 150 - 450 | NORMAL\nFasting Blood Glucose (FBS) | 88 | mg/dL | 70 - 99 | NORMAL\nTotal Cholesterol | 172 | mg/dL | < 200 | NORMAL\nHDL Cholesterol | 52 | mg/dL | > 40 | NORMAL\nLDL Cholesterol | 94 | mg/dL | < 100 | NORMAL\nTriglycerides | 118 | mg/dL | < 150 | NORMAL\nSerum Creatinine | 0.9 | mg/dL | 0.7 - 1.3 | NORMAL\nAlanine Aminotransferase (ALT / SGPT) | 26 | U/L | 7 - 56 | NORMAL\nThyroid Stimulating Hormone (TSH) | 1.85 | uIU/mL | 0.4 - 4.0 | NORMAL\n\nZENITH   PREVENTIVE       HEALTH    CLINIC                      \n                                                                                    \n               NABH & NABL ACCREDITED DIAGNOSTIC MOLECULAR PATHOLOGY LABORATORY     \n                    108 Medical Center Boulevard, Tech Health City (cid:127) Phone: (800) 555-LABS\n                                                                                    \n                                                                                    \n         Patient Name: David Miller Patient ID: PT-2026-1055 Age / Gender: 35 Years / Male\n         Referred By: Dr. Kevin Adams, MD Collection Date: 2026-09-22 Report Date: 2026-09-22\n                                                                                    \n                                                                                    \n                                                                                    \n      LABORATORY  TEST RESULTS                                                      \n                                                                                  ",
+  "record": {
+    "patient_info": {
+      "patient_name": "David Miller",
+      "age": "35",
+      "gender": "Male",
+      "report_date": "2026-09-22",
+      "lab_name": "ZENITH   PREVENTIVE       HEALTH    CLINIC"
+    },
+    "tests": [
+      {
+        "test_name": "Hemoglobin (Hb)",
+        "value": "15.2",
+        "numeric_value": 15.2,
+        "unit": "g/dL",
+        "reference_range": "13.0 - 17.0",
+        "ref_low": 13.0,
+        "ref_high": 17.0,
+        "status": "NORMAL",
+        "category": "Hematology",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "NORMAL"
+      },
+      {
+        "test_name": "White Blood Cell Count (WBC / TLC)",
+        "value": "7200",
+        "numeric_value": 7200.0,
+        "unit": "/cumm",
+        "reference_range": "4000 - 11000",
+        "ref_low": 4000.0,
+        "ref_high": 11000.0,
+        "status": "NORMAL",
+        "category": "General / Other",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "NORMAL"
+      },
+      {
+        "test_name": "Platelet Count",
+        "value": "260",
+        "numeric_value": 260.0,
+        "unit": "x10^3/uL",
+        "reference_range": "150 - 450",
+        "ref_low": 150.0,
+        "ref_high": 450.0,
+        "status": "NORMAL",
+        "category": "General / Other",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "NORMAL"
+      },
+      {
+        "test_name": "Fasting Blood Glucose (FBS)",
+        "value": "88",
+        "numeric_value": 88.0,
+        "unit": "mg/dL",
+        "reference_range": "70 - 99",
+        "ref_low": 70.0,
+        "ref_high": 99.0,
+        "status": "NORMAL",
+        "category": "Diabetes Markers",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "NORMAL"
+      },
+      {
+        "test_name": "Total Cholesterol",
+        "value": "172",
+        "numeric_value": 172.0,
+        "unit": "mg/dL",
+        "reference_range": "< 200",
+        "ref_low": null,
+        "ref_high": 200.0,
+        "status": "NORMAL",
+        "category": "Lipid Profile",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "NORMAL"
+      },
+      {
+        "test_name": "HDL Cholesterol",
+        "value": "52",
+        "numeric_value": 52.0,
+        "unit": "mg/dL",
+        "reference_range": "> 40",
+        "ref_low": 40.0,
+        "ref_high": null,
+        "status": "NORMAL",
+        "category": "Lipid Profile",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "NORMAL"
+      },
+      {
+        "test_name": "LDL Cholesterol",
+        "value": "94",
+        "numeric_value": 94.0,
+        "unit": "mg/dL",
+        "reference_range": "< 100",
+        "ref_low": null,
+        "ref_high": 100.0,
+        "status": "NORMAL",
+        "category": "Lipid Profile",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "NORMAL"
+      },
+      {
+        "test_name": "Triglycerides",
+        "value": "118",
+        "numeric_value": 118.0,
+        "unit": "mg/dL",
+        "reference_range": "< 150",
+        "ref_low": null,
+        "ref_high": 150.0,
+        "status": "NORMAL",
+        "category": "Lipid Profile",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "NORMAL"
+      },
+      {
+        "test_name": "Serum Creatinine",
+        "value": "0.9",
+        "numeric_value": 0.9,
+        "unit": "mg/dL",
+        "reference_range": "0.7 - 1.3",
+        "ref_low": 0.7,
+        "ref_high": 1.3,
+        "status": "NORMAL",
+        "category": "Kidney Function",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "NORMAL"
+      },
+      {
+        "test_name": "Alanine Aminotransferase (ALT / SGPT)",
+        "value": "26",
+        "numeric_value": 26.0,
+        "unit": "U/L",
+        "reference_range": "7 - 56",
+        "ref_low": 7.0,
+        "ref_high": 56.0,
+        "status": "NORMAL",
+        "category": "Liver Function",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "NORMAL"
+      },
+      {
+        "test_name": "Thyroid Stimulating Hormone (TSH)",
+        "value": "1.85",
+        "numeric_value": 1.85,
+        "unit": "uIU/mL",
+        "reference_range": "0.4 - 4.0",
+        "ref_low": 0.4,
+        "ref_high": 4.0,
+        "status": "NORMAL",
+        "category": "Thyroid Profile",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "NORMAL"
+      }
+    ],
+    "abnormal_tests": [],
+    "medications": [],
+    "findings": [],
+    "raw_text_length": 4799
+  },
+  "structured_summary": "## 📋 Clinical Overview\n- **Patient**: David Miller | **Age**: 35 | **Gender**: Male\n- **Date**: 2026-09-22 | **Diagnostic Lab**: ZENITH   PREVENTIVE       HEALTH    CLINIC\n- **Total Tests Evaluated**: 11 parameters across 7 diagnostic panels.\n\n## ⚠️ Key Abnormal Findings\n- All analyzed laboratory parameters reside within established baseline reference intervals.\n\n## ✅ Normal Parameters Summary\n- Identified 11 parameters within normal physiological limits.\n\n## 🩺 Clinical Considerations\n- Recommend clinical correlation with patient's symptomatology and past medical records.\n- Repeat evaluation of out-of-range parameters as clinically indicated.\n\n---\n*Disclaimer: This summary is generated for informational and organizational assistance and does not constitute a clinical diagnosis or treatment prescription.*",
+  "patient_explanation": "## 👋 The Big Picture\nHere is a simple, clear guide to your recent medical report. Your lab panel reviewed **11 specific measurements**.\nGreat news! All of your lab results evaluated in this report fall squarely within standard healthy reference ranges.\n\n## 🥦 Healthy Everyday Habits\n- Stay well hydrated by drinking adequate water throughout the day.\n- Maintain consistent physical activity (such as 30 minutes of brisk walking).\n- Focus on balanced, fiber-rich meals with fresh vegetables, lean proteins, and whole grains.\n\n## 🗣️ Good Questions for Your Next Doctor's Visit\n- *'What might have caused these specific values to be slightly out of range?'*\n- *'Are there any simple dietary or lifestyle adjustments I should prioritize?'*\n- *'When would you recommend a routine follow-up check to re-test these levels?'*\n\n---\n*Important Reminder: This explanation is designed to help you understand your report, but your doctor knows your complete medical history best. Always discuss these results with your healthcare provider before making any changes.*",
+  "retrieved_context": [
+    {
+      "chunk_id": "kb_hemo_01_def",
+      "title": "Hemoglobin (Hb) - Definition & Normal Range",
+      "category": "Hematology",
+      "content": "Topic: Hemoglobin (Hb) (Hematology)\nNormal Reference Range: Men: 13.5 - 17.5 g/dL; Women: 12.0 - 15.5 g/dL\nClinical Definition: Hemoglobin is an iron-rich protein in red blood cells that transports oxygen from the lungs to the tissues throughout the body.",
+      "relevance_score": 1.162
+    },
+    {
+      "chunk_id": "kb_hemo_01_significance",
+      "title": "Hemoglobin (Hb) - High / Low Causes",
+      "category": "Hematology",
+      "content": "Topic: Hemoglobin (Hb) Clinical Significance\nCauses of High / Elevated Levels: Dehydration, smoking, chronic obstructive pulmonary disease (COPD), high altitude living, or polycythemia vera.\nCauses of Low / Decreased Levels: Iron deficiency anemia, vitamin B12/folate deficiency, active bleeding, chronic kidney disease, or bone marrow suppression.",
+      "relevance_score": 1.053
+    },
+    {
+      "chunk_id": "kb_hemo_02_def",
+      "title": "White Blood Cell Count (WBC / TLC) - Definition & Normal Range",
+      "category": "Hematology",
+      "content": "Topic: White Blood Cell Count (WBC / TLC) (Hematology)\nNormal Reference Range: 4,000 - 11,000 cells/mcL (or /cumm)\nClinical Definition: White blood cells (leukocytes) are the frontline defensive cells of the immune system responsible for fighting infections, inflammation, and allergic reactions.",
+      "relevance_score": 1.663
+    },
+    {
+      "chunk_id": "kb_hemo_02_significance",
+      "title": "White Blood Cell Count (WBC / TLC) - High / Low Causes",
+      "category": "Hematology",
+      "content": "Topic: White Blood Cell Count (WBC / TLC) Clinical Significance\nCauses of High / Elevated Levels: Bacterial or viral infections, systemic inflammation, physical stress, tissue damage, smoking, corticosteroid medication, or leukemia.\nCauses of Low / Decreased Levels: Viral infections, autoimmune disorders, bone marrow disorders, severe sepsis, or adverse reactions to immunosuppressive drugs.",
+      "relevance_score": 1.56
+    },
+    {
+      "chunk_id": "kb_hemo_03_def",
+      "title": "Platelet Count - Definition & Normal Range",
+      "category": "Hematology",
+      "content": "Topic: Platelet Count (Hematology)\nNormal Reference Range: 150,000 - 450,000 /mcL (150 - 450 x10^3/uL)\nClinical Definition: Platelets (thrombocytes) are specialized cellular fragments essential for normal blood clotting and vascular wound healing.",
+      "relevance_score": 0.822
+    },
+    {
+      "chunk_id": "kb_hemo_03_significance",
+      "title": "Platelet Count - High / Low Causes",
+      "category": "Hematology",
+      "content": "Topic: Platelet Count Clinical Significance\nCauses of High / Elevated Levels: Reactive thrombocytosis (due to infection, iron deficiency, or surgical recovery) or essential thrombocythemia.\nCauses of Low / Decreased Levels: Thrombocytopenia, immune-mediated destruction (ITP), dengue or viral infection, liver cirrhosis with splenomegaly, or medication-induced suppression.",
+      "relevance_score": 0.666
+    },
+    {
+      "chunk_id": "kb_diab_02_def",
+      "title": "Fasting Blood Glucose (FBS) - Definition & Normal Range",
+      "category": "Diabetes Markers",
+      "content": "Topic: Fasting Blood Glucose (FBS) (Diabetes Markers)\nNormal Reference Range: Normal: 70 - 99 mg/dL; Impaired Fasting Glucose: 100 - 125 mg/dL; Diabetes: >= 126 mg/dL\nClinical Definition: Measures circulating blood sugar level after an overnight fast of at least 8 to 12 hours.",
+      "relevance_score": 1.37
+    },
+    {
+      "chunk_id": "kb_diab_02_significance",
+      "title": "Fasting Blood Glucose (FBS) - High / Low Causes",
+      "category": "Diabetes Markers",
+      "content": "Topic: Fasting Blood Glucose (FBS) Clinical Significance\nCauses of High / Elevated Levels: Diabetes mellitus, stress response, pancreatitis, Cushing's syndrome, or steroid medications.\nCauses of Low / Decreased Levels: Excessive insulin dose, prolonged starvation, intense exercise without carbohydrate replacement, or insulinoma.",
+      "relevance_score": 1.218
+    },
+    {
+      "chunk_id": "kb_lipid_01_def",
+      "title": "Lipid Profile & Cholesterol (Total, LDL, HDL, Triglycerides) - Definition & Normal Range",
+      "category": "Lipid Profile",
+      "content": "Topic: Lipid Profile & Cholesterol (Total, LDL, HDL, Triglycerides) (Lipid Profile)\nNormal Reference Range: Total Cholesterol: < 200 mg/dL; LDL: < 100 mg/dL; HDL: > 40 mg/dL (men) / > 50 mg/dL (women); Triglycerides: < 150 mg/dL\nClinical Definition: A comprehensive panel quantifying circulating lipoproteins that contribute to atherosclerosis, coronary artery disease, and stroke.",
+      "relevance_score": 1.139
+    },
+    {
+      "chunk_id": "kb_lipid_01_significance",
+      "title": "Lipid Profile & Cholesterol (Total, LDL, HDL, Triglycerides) - High / Low Causes",
+      "category": "Lipid Profile",
+      "content": "Topic: Lipid Profile & Cholesterol (Total, LDL, HDL, Triglycerides) Clinical Significance\nCauses of High / Elevated Levels: High-saturated-fat diet, physical inactivity, genetic hyperlipidemia, hypothyroidism, familial hypercholesterolemia, or diabetes.\nCauses of Low / Decreased Levels: Severe malnutrition, advanced liver disease, or hyperthyroidism.",
+      "relevance_score": 1.127
+    },
+    {
+      "chunk_id": "kb_renal_01_def",
+      "title": "Serum Creatinine & eGFR - Definition & Normal Range",
+      "category": "Kidney Function",
+      "content": "Topic: Serum Creatinine & eGFR (Kidney Function)\nNormal Reference Range: Creatinine: 0.7 - 1.3 mg/dL (men), 0.6 - 1.1 mg/dL (women); eGFR: >= 90 mL/min/1.73m2\nClinical Definition: Creatinine is a waste byproduct of muscle metabolism excreted entirely by the kidneys. Estimated Glomerular Filtration Rate (eGFR) quantifies renal filtration capacity.",
+      "relevance_score": 1.172
+    },
+    {
+      "chunk_id": "kb_renal_01_significance",
+      "title": "Serum Creatinine & eGFR - High / Low Causes",
+      "category": "Kidney Function",
+      "content": "Topic: Serum Creatinine & eGFR Clinical Significance\nCauses of High / Elevated Levels: Acute kidney injury, chronic kidney disease (CKD), dehydration, urinary tract obstruction, or intense weightlifting/high muscle mass.\nCauses of Low / Decreased Levels: Severe muscle wasting, low protein intake, pregnancy, or advanced age.",
+      "relevance_score": 1.09
+    },
+    {
+      "chunk_id": "kb_liver_01_def",
+      "title": "Liver Enzymes (ALT / SGPT & AST / SGOT) - Definition & Normal Range",
+      "category": "Liver Function",
+      "content": "Topic: Liver Enzymes (ALT / SGPT & AST / SGOT) (Liver Function)\nNormal Reference Range: ALT: 7 - 56 U/L; AST: 10 - 40 U/L\nClinical Definition: ALT and AST are intracellular enzymes primarily located in hepatocytes. Cellular injury causes these enzymes to leak into systemic circulation.",
+      "relevance_score": 1.168
+    },
+    {
+      "chunk_id": "kb_liver_01_significance",
+      "title": "Liver Enzymes (ALT / SGPT & AST / SGOT) - High / Low Causes",
+      "category": "Liver Function",
+      "content": "Topic: Liver Enzymes (ALT / SGPT & AST / SGOT) Clinical Significance\nCauses of High / Elevated Levels: Non-alcoholic fatty liver disease (NAFLD), alcohol consumption, viral hepatitis (A, B, C), hepatotoxic drugs (e.g. acetaminophen overdose), or gallstones.\nCauses of Low / Decreased Levels: Normal finding; low values carry no adverse clinical significance.",
+      "relevance_score": 1.128
+    },
+    {
+      "chunk_id": "kb_thyroid_01_def",
+      "title": "Thyroid Stimulating Hormone (TSH) - Definition & Normal Range",
+      "category": "Thyroid Profile",
+      "content": "Topic: Thyroid Stimulating Hormone (TSH) (Thyroid Profile)\nNormal Reference Range: 0.4 - 4.0 uIU/mL (or mIU/L)\nClinical Definition: TSH is released by the anterior pituitary gland to stimulate the thyroid gland into producing thyroxine (T4) and triiodothyronine (T3). It operates on a negative feedback loop.",
+      "relevance_score": 1.345
+    },
+    {
+      "chunk_id": "kb_thyroid_01_significance",
+      "title": "Thyroid Stimulating Hormone (TSH) - High / Low Causes",
+      "category": "Thyroid Profile",
+      "content": "Topic: Thyroid Stimulating Hormone (TSH) Clinical Significance\nCauses of High / Elevated Levels: Primary hypothyroidism (underactive thyroid, such as Hashimoto's thyroiditis), inadequate thyroid hormone replacement dose, or recovery from thyroiditis.\nCauses of Low / Decreased Levels: Hyperthyroidism (overactive thyroid, such as Graves' disease), excessive thyroid medication, or central pituitary insufficiency.",
+      "relevance_score": 1.285
+    }
+  ],
+  "validation": {
+    "is_valid": true,
+    "factual_consistency_score": 100.0,
+    "total_data_points_checked": 14,
+    "verified_data_points": 1,
+    "verified_claims": [
+      {
+        "entity": "Alanine Aminotransferase (ALT / SGPT)",
+        "reported_value": "26 U/L",
+        "verified_in_text": "Confirmed match for Alanine Aminotransferase (ALT / SGPT) value (26)"
+      }
+    ],
+    "flagged_claims": [],
+    "audit_notes": "Verified 1 extracted entities. Found 0 potential discrepancies. Overall factual consistency score: 100.0%."
+  },
+  "latencies": {
+    "ingestion_ms": 41.65,
+    "ocr_ms": 0.0,
+    "nlp_extraction_ms": 5.0,
+    "rag_retrieval_ms": 1.26,
+    "llm_generation_ms": 0.01,
+    "validation_ms": 0.15,
+    "total_pipeline_ms": 48.07
+  },
+  "notes": "Detected selectable text layer (1514 characters). Bypassed OCR."
+}

@@ -1,0 +1,432 @@
+{
+  "success": true,
+  "file_name": "Sample_Anemia_CBC_Report.pdf",
+  "file_type": "digital_pdf",
+  "extraction_method": "direct_digital_extraction (pdfplumber/pypdf)",
+  "ocr_applied": false,
+  "page_count": 1,
+  "raw_text_snippet": "--- Page 1 ---\n\nPatient Name: Emily Watson | Patient ID: PT-2026-4432 | Age / Gender: 28 Years / Female\nReferred By: Dr. Anita Sharma, MD | Collection Date: 2026-09-18 | Report Date: 2026-09-18\n\nTest Name / Parameter | Result | Units | Normal Reference\nInterval | Status Flag\nHemoglobin (Hb) | 9.2 | g/dL | 12.0 - 15.5 | LOW\nRed Blood Cell Count (RBC) | 3.4 | x10^6/uL | 3.9 - 5.2 | LOW\nHematocrit (PCV) | 28.5 | % | 36.0 - 46.0 | LOW\nMean Corpuscular Volume (MCV) | 71.4 | fL | 80.0 - 100.0 | LOW\nMean Corpuscular Hemoglobin (MCH) | 23.5 | pg | 27.0 - 33.0 | LOW\nMean Corpuscular Hemoglobin Conc.\n(MCHC) | 30.1 | g/dL | 32.0 - 36.0 | LOW\nRed Cell Distribution Width (RDW) | 17.2 | % | 11.5 - 14.5 | HIGH\nWhite Blood Cell Count (WBC / TLC) | 6400 | /cumm | 4000 - 11000 | NORMAL\nPlatelet Count | 295 | x10^3/uL | 150 - 450 | NORMAL\n\nAPEX   HEALTHCARE        MOLECULAR        LABS                    \n                                                                                    \n               NABH & NABL ACCREDITED DIAGNOSTIC MOLECULAR PATHOLOGY LABORATORY     \n                    108 Medical Center Boulevard, Tech Health City (cid:127) Phone: (800) 555-LABS\n                                                                                    \n                                                                                    \n         Patient Name: Emily Watson Patient ID: PT-2026-4432 Age / Gender: 28 Years / Female\n         Referred By: Dr. Anita Sharma, MD Collection Date: 2026-09-18 Report Date: 2026-09-18\n                                                                                    \n                                                                                    \n                                                                                    \n      LABORATORY  TEST RESULTS                                                      \n                                                                                    \n                                                ",
+  "record": {
+    "patient_info": {
+      "patient_name": "Emily Watson",
+      "age": "28",
+      "gender": "Female",
+      "report_date": "2026-09-18",
+      "lab_name": "APEX   HEALTHCARE"
+    },
+    "tests": [
+      {
+        "test_name": "Hemoglobin (Hb)",
+        "value": "9.2",
+        "numeric_value": 9.2,
+        "unit": "g/dL",
+        "reference_range": "12.0 - 15.5",
+        "ref_low": 12.0,
+        "ref_high": 15.5,
+        "status": "LOW",
+        "category": "Hematology",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "LOW"
+      },
+      {
+        "test_name": "Red Blood Cell Count (RBC)",
+        "value": "3.4",
+        "numeric_value": 3.4,
+        "unit": "x10^6/uL",
+        "reference_range": "3.9 - 5.2",
+        "ref_low": 3.9,
+        "ref_high": 5.2,
+        "status": "LOW",
+        "category": "General / Other",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "LOW"
+      },
+      {
+        "test_name": "Hematocrit (PCV)",
+        "value": "28.5",
+        "numeric_value": 28.5,
+        "unit": "%",
+        "reference_range": "36.0 - 46.0",
+        "ref_low": 36.0,
+        "ref_high": 46.0,
+        "status": "LOW",
+        "category": "General / Other",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "LOW"
+      },
+      {
+        "test_name": "Mean Corpuscular Volume (MCV)",
+        "value": "71.4",
+        "numeric_value": 71.4,
+        "unit": "fL",
+        "reference_range": "80.0 - 100.0",
+        "ref_low": 80.0,
+        "ref_high": 100.0,
+        "status": "LOW",
+        "category": "General / Other",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "LOW"
+      },
+      {
+        "test_name": "Mean Corpuscular Hemoglobin (MCH)",
+        "value": "23.5",
+        "numeric_value": 23.5,
+        "unit": "pg",
+        "reference_range": "27.0 - 33.0",
+        "ref_low": 27.0,
+        "ref_high": 33.0,
+        "status": "LOW",
+        "category": "Hematology",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "LOW"
+      },
+      {
+        "test_name": "(MCHC)",
+        "value": "30.1",
+        "numeric_value": 30.1,
+        "unit": "g/dL",
+        "reference_range": "32.0 - 36.0",
+        "ref_low": 32.0,
+        "ref_high": 36.0,
+        "status": "LOW",
+        "category": "General / Other",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "LOW"
+      },
+      {
+        "test_name": "Red Cell Distribution Width (RDW)",
+        "value": "17.2",
+        "numeric_value": 17.2,
+        "unit": "%",
+        "reference_range": "11.5 - 14.5",
+        "ref_low": 11.5,
+        "ref_high": 14.5,
+        "status": "HIGH",
+        "category": "General / Other",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "HIGH"
+      },
+      {
+        "test_name": "White Blood Cell Count (WBC / TLC)",
+        "value": "6400",
+        "numeric_value": 6400.0,
+        "unit": "/cumm",
+        "reference_range": "4000 - 11000",
+        "ref_low": 4000.0,
+        "ref_high": 11000.0,
+        "status": "NORMAL",
+        "category": "General / Other",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "NORMAL"
+      },
+      {
+        "test_name": "Platelet Count",
+        "value": "295",
+        "numeric_value": 295.0,
+        "unit": "x10^3/uL",
+        "reference_range": "150 - 450",
+        "ref_low": 150.0,
+        "ref_high": 450.0,
+        "status": "NORMAL",
+        "category": "General / Other",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "NORMAL"
+      }
+    ],
+    "abnormal_tests": [
+      {
+        "test_name": "Hemoglobin (Hb)",
+        "value": "9.2",
+        "numeric_value": 9.2,
+        "unit": "g/dL",
+        "reference_range": "12.0 - 15.5",
+        "ref_low": 12.0,
+        "ref_high": 15.5,
+        "status": "LOW",
+        "category": "Hematology",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "LOW"
+      },
+      {
+        "test_name": "Red Blood Cell Count (RBC)",
+        "value": "3.4",
+        "numeric_value": 3.4,
+        "unit": "x10^6/uL",
+        "reference_range": "3.9 - 5.2",
+        "ref_low": 3.9,
+        "ref_high": 5.2,
+        "status": "LOW",
+        "category": "General / Other",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "LOW"
+      },
+      {
+        "test_name": "Hematocrit (PCV)",
+        "value": "28.5",
+        "numeric_value": 28.5,
+        "unit": "%",
+        "reference_range": "36.0 - 46.0",
+        "ref_low": 36.0,
+        "ref_high": 46.0,
+        "status": "LOW",
+        "category": "General / Other",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "LOW"
+      },
+      {
+        "test_name": "Mean Corpuscular Volume (MCV)",
+        "value": "71.4",
+        "numeric_value": 71.4,
+        "unit": "fL",
+        "reference_range": "80.0 - 100.0",
+        "ref_low": 80.0,
+        "ref_high": 100.0,
+        "status": "LOW",
+        "category": "General / Other",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "LOW"
+      },
+      {
+        "test_name": "Mean Corpuscular Hemoglobin (MCH)",
+        "value": "23.5",
+        "numeric_value": 23.5,
+        "unit": "pg",
+        "reference_range": "27.0 - 33.0",
+        "ref_low": 27.0,
+        "ref_high": 33.0,
+        "status": "LOW",
+        "category": "Hematology",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "LOW"
+      },
+      {
+        "test_name": "(MCHC)",
+        "value": "30.1",
+        "numeric_value": 30.1,
+        "unit": "g/dL",
+        "reference_range": "32.0 - 36.0",
+        "ref_low": 32.0,
+        "ref_high": 36.0,
+        "status": "LOW",
+        "category": "General / Other",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "LOW"
+      },
+      {
+        "test_name": "Red Cell Distribution Width (RDW)",
+        "value": "17.2",
+        "numeric_value": 17.2,
+        "unit": "%",
+        "reference_range": "11.5 - 14.5",
+        "ref_low": 11.5,
+        "ref_high": 14.5,
+        "status": "HIGH",
+        "category": "General / Other",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "HIGH"
+      }
+    ],
+    "medications": [],
+    "findings": [
+      {
+        "observation": "Hemoglobin (Hb) is depressed/low at 9.2 g/dL (Normal interval: 12.0 - 15.5).",
+        "severity": "Moderate",
+        "category": "Hematology"
+      },
+      {
+        "observation": "Red Blood Cell Count (RBC) is depressed/low at 3.4 x10^6/uL (Normal interval: 3.9 - 5.2).",
+        "severity": "Moderate",
+        "category": "General / Other"
+      },
+      {
+        "observation": "Hematocrit (PCV) is depressed/low at 28.5 % (Normal interval: 36.0 - 46.0).",
+        "severity": "Moderate",
+        "category": "General / Other"
+      },
+      {
+        "observation": "Mean Corpuscular Volume (MCV) is depressed/low at 71.4 fL (Normal interval: 80.0 - 100.0).",
+        "severity": "Moderate",
+        "category": "General / Other"
+      },
+      {
+        "observation": "Mean Corpuscular Hemoglobin (MCH) is depressed/low at 23.5 pg (Normal interval: 27.0 - 33.0).",
+        "severity": "Moderate",
+        "category": "Hematology"
+      },
+      {
+        "observation": "(MCHC) is depressed/low at 30.1 g/dL (Normal interval: 32.0 - 36.0).",
+        "severity": "Moderate",
+        "category": "General / Other"
+      },
+      {
+        "observation": "Red Cell Distribution Width (RDW) is elevated at 17.2 % (Normal interval: 11.5 - 14.5).",
+        "severity": "Moderate",
+        "category": "General / Other"
+      }
+    ],
+    "raw_text_length": 4663
+  },
+  "structured_summary": "## 📋 Clinical Overview\n- **Patient**: Emily Watson | **Age**: 28 | **Gender**: Female\n- **Date**: 2026-09-18 | **Diagnostic Lab**: APEX   HEALTHCARE\n- **Total Tests Evaluated**: 9 parameters across 2 diagnostic panels.\n\n## ⚠️ Key Abnormal Findings\n- **Hemoglobin (Hb)**: `9.2 g/dL` *(Normal Interval: 12.0 - 15.5)* — **Flagged LOW**\n- **Red Blood Cell Count (RBC)**: `3.4 x10^6/uL` *(Normal Interval: 3.9 - 5.2)* — **Flagged LOW**\n- **Hematocrit (PCV)**: `28.5 %` *(Normal Interval: 36.0 - 46.0)* — **Flagged LOW**\n- **Mean Corpuscular Volume (MCV)**: `71.4 fL` *(Normal Interval: 80.0 - 100.0)* — **Flagged LOW**\n- **Mean Corpuscular Hemoglobin (MCH)**: `23.5 pg` *(Normal Interval: 27.0 - 33.0)* — **Flagged LOW**\n- **(MCHC)**: `30.1 g/dL` *(Normal Interval: 32.0 - 36.0)* — **Flagged LOW**\n- **Red Cell Distribution Width (RDW)**: `17.2 %` *(Normal Interval: 11.5 - 14.5)* — **Flagged HIGH**\n\n## ✅ Normal Parameters Summary\n- Identified 2 parameters within normal physiological limits.\n\n## 🩺 Clinical Considerations\n- Recommend clinical correlation with patient's symptomatology and past medical records.\n- Repeat evaluation of out-of-range parameters as clinically indicated.\n\n---\n*Disclaimer: This summary is generated for informational and organizational assistance and does not constitute a clinical diagnosis or treatment prescription.*",
+  "patient_explanation": "## 👋 The Big Picture\nHere is a simple, clear guide to your recent medical report. Your lab panel reviewed **9 specific measurements**.\nMost parameters look stable, but there are **7 values** that were outside standard reference targets and are worth discussing with your doctor.\n\n## 🔍 Understanding Your Key Results\n### • Hemoglobin (Hb)\n- **Your Result**: **9.2 g/dL** (Standard target: 12.0 - 15.5)\n- **What this means**: This value is lower than the typical range.\n- **Why it matters**: Your body balances this parameter closely. Temporary factors such as hydration, diet, exercise, or recent medications can influence this number.\n\n### • Red Blood Cell Count (RBC)\n- **Your Result**: **3.4 x10^6/uL** (Standard target: 3.9 - 5.2)\n- **What this means**: This value is lower than the typical range.\n- **Why it matters**: Your body balances this parameter closely. Temporary factors such as hydration, diet, exercise, or recent medications can influence this number.\n\n### • Hematocrit (PCV)\n- **Your Result**: **28.5 %** (Standard target: 36.0 - 46.0)\n- **What this means**: This value is lower than the typical range.\n- **Why it matters**: Your body balances this parameter closely. Temporary factors such as hydration, diet, exercise, or recent medications can influence this number.\n\n### • Mean Corpuscular Volume (MCV)\n- **Your Result**: **71.4 fL** (Standard target: 80.0 - 100.0)\n- **What this means**: This value is lower than the typical range.\n- **Why it matters**: Your body balances this parameter closely. Temporary factors such as hydration, diet, exercise, or recent medications can influence this number.\n\n### • Mean Corpuscular Hemoglobin (MCH)\n- **Your Result**: **23.5 pg** (Standard target: 27.0 - 33.0)\n- **What this means**: This value is lower than the typical range.\n- **Why it matters**: Your body balances this parameter closely. Temporary factors such as hydration, diet, exercise, or recent medications can influence this number.\n\n### • (MCHC)\n- **Your Result**: **30.1 g/dL** (Standard target: 32.0 - 36.0)\n- **What this means**: This value is lower than the typical range.\n- **Why it matters**: Your body balances this parameter closely. Temporary factors such as hydration, diet, exercise, or recent medications can influence this number.\n\n### • Red Cell Distribution Width (RDW)\n- **Your Result**: **17.2 %** (Standard target: 11.5 - 14.5)\n- **What this means**: This value is higher than the typical range.\n- **Why it matters**: Your body balances this parameter closely. Temporary factors such as hydration, diet, exercise, or recent medications can influence this number.\n\n## 🥦 Healthy Everyday Habits\n- Stay well hydrated by drinking adequate water throughout the day.\n- Maintain consistent physical activity (such as 30 minutes of brisk walking).\n- Focus on balanced, fiber-rich meals with fresh vegetables, lean proteins, and whole grains.\n\n## 🗣️ Good Questions for Your Next Doctor's Visit\n- *'What might have caused these specific values to be slightly out of range?'*\n- *'Are there any simple dietary or lifestyle adjustments I should prioritize?'*\n- *'When would you recommend a routine follow-up check to re-test these levels?'*\n\n---\n*Important Reminder: This explanation is designed to help you understand your report, but your doctor knows your complete medical history best. Always discuss these results with your healthcare provider before making any changes.*",
+  "retrieved_context": [
+    {
+      "chunk_id": "kb_hemo_01_significance",
+      "title": "Hemoglobin (Hb) - High / Low Causes",
+      "category": "Hematology",
+      "content": "Topic: Hemoglobin (Hb) Clinical Significance\nCauses of High / Elevated Levels: Dehydration, smoking, chronic obstructive pulmonary disease (COPD), high altitude living, or polycythemia vera.\nCauses of Low / Decreased Levels: Iron deficiency anemia, vitamin B12/folate deficiency, active bleeding, chronic kidney disease, or bone marrow suppression.",
+      "relevance_score": 1.167
+    },
+    {
+      "chunk_id": "kb_hemo_01_def",
+      "title": "Hemoglobin (Hb) - Definition & Normal Range",
+      "category": "Hematology",
+      "content": "Topic: Hemoglobin (Hb) (Hematology)\nNormal Reference Range: Men: 13.5 - 17.5 g/dL; Women: 12.0 - 15.5 g/dL\nClinical Definition: Hemoglobin is an iron-rich protein in red blood cells that transports oxygen from the lungs to the tissues throughout the body.",
+      "relevance_score": 1.142
+    },
+    {
+      "chunk_id": "kb_hemo_02_significance",
+      "title": "White Blood Cell Count (WBC / TLC) - High / Low Causes",
+      "category": "Hematology",
+      "content": "Topic: White Blood Cell Count (WBC / TLC) Clinical Significance\nCauses of High / Elevated Levels: Bacterial or viral infections, systemic inflammation, physical stress, tissue damage, smoking, corticosteroid medication, or leukemia.\nCauses of Low / Decreased Levels: Viral infections, autoimmune disorders, bone marrow disorders, severe sepsis, or adverse reactions to immunosuppressive drugs.",
+      "relevance_score": 0.389
+    },
+    {
+      "chunk_id": "kb_hemo_02_def",
+      "title": "White Blood Cell Count (WBC / TLC) - Definition & Normal Range",
+      "category": "Hematology",
+      "content": "Topic: White Blood Cell Count (WBC / TLC) (Hematology)\nNormal Reference Range: 4,000 - 11,000 cells/mcL (or /cumm)\nClinical Definition: White blood cells (leukocytes) are the frontline defensive cells of the immune system responsible for fighting infections, inflammation, and allergic reactions.",
+      "relevance_score": 0.369
+    },
+    {
+      "chunk_id": "kb_med_01_significance",
+      "title": "Common Chronic Medications (Metformin, Statins, ACE Inhibitors) - High / Low Causes",
+      "category": "Pharmacotherapy",
+      "content": "Topic: Common Chronic Medications (Metformin, Statins, ACE Inhibitors) Clinical Significance\nCauses of High / Elevated Levels: N/A\nCauses of Low / Decreased Levels: N/A",
+      "relevance_score": 0.283
+    },
+    {
+      "chunk_id": "kb_liver_02_significance",
+      "title": "Bilirubin (Total & Direct) - High / Low Causes",
+      "category": "Liver Function",
+      "content": "Topic: Bilirubin (Total & Direct) Clinical Significance\nCauses of High / Elevated Levels: Gilbert's syndrome, liver cirrhosis, acute hepatitis, biliary duct obstruction (gallstones), or hemolytic anemia.\nCauses of Low / Decreased Levels: Not clinically significant.",
+      "relevance_score": 0.281
+    },
+    {
+      "chunk_id": "kb_hemo_04_def",
+      "title": "Mean Corpuscular Volume (MCV) - Definition & Normal Range",
+      "category": "Hematology",
+      "content": "Topic: Mean Corpuscular Volume (MCV) (Hematology)\nNormal Reference Range: 80.0 - 100.0 fL\nClinical Definition: MCV measures the average physical size (volume) of individual red blood cells, classifying anemias into microcytic, normocytic, or macrocytic.",
+      "relevance_score": 1.276
+    },
+    {
+      "chunk_id": "kb_hemo_04_significance",
+      "title": "Mean Corpuscular Volume (MCV) - High / Low Causes",
+      "category": "Hematology",
+      "content": "Topic: Mean Corpuscular Volume (MCV) Clinical Significance\nCauses of High / Elevated Levels: Macrocytosis: Vitamin B12 deficiency, folate deficiency, excessive alcohol consumption, thyroid disease, or liver disease.\nCauses of Low / Decreased Levels: Microcytosis: Iron deficiency anemia, thalassemia trait, or anemia of chronic inflammation.",
+      "relevance_score": 1.27
+    }
+  ],
+  "validation": {
+    "is_valid": true,
+    "factual_consistency_score": 100.0,
+    "total_data_points_checked": 9,
+    "verified_data_points": 7,
+    "verified_claims": [
+      {
+        "entity": "Hemoglobin (Hb)",
+        "reported_value": "9.2 g/dL",
+        "verified_in_text": "Confirmed match for Hemoglobin (Hb) value (9.2)"
+      },
+      {
+        "entity": "Red Blood Cell Count (RBC)",
+        "reported_value": "3.4 x10^6/uL",
+        "verified_in_text": "Confirmed match for Red Blood Cell Count (RBC) value (3.4)"
+      },
+      {
+        "entity": "Hematocrit (PCV)",
+        "reported_value": "28.5 %",
+        "verified_in_text": "Confirmed match for Hematocrit (PCV) value (28.5)"
+      },
+      {
+        "entity": "Mean Corpuscular Volume (MCV)",
+        "reported_value": "71.4 fL",
+        "verified_in_text": "Confirmed match for Mean Corpuscular Volume (MCV) value (71.4)"
+      },
+      {
+        "entity": "Mean Corpuscular Hemoglobin (MCH)",
+        "reported_value": "23.5 pg",
+        "verified_in_text": "Confirmed match for Mean Corpuscular Hemoglobin (MCH) value (23.5)"
+      },
+      {
+        "entity": "(MCHC)",
+        "reported_value": "30.1 g/dL",
+        "verified_in_text": "Confirmed match for (MCHC) value (30.1)"
+      },
+      {
+        "entity": "Red Cell Distribution Width (RDW)",
+        "reported_value": "17.2 %",
+        "verified_in_text": "Confirmed match for Red Cell Distribution Width (RDW) value (17.2)"
+      }
+    ],
+    "flagged_claims": [],
+    "audit_notes": "Verified 7 extracted entities. Found 0 potential discrepancies. Overall factual consistency score: 100.0%."
+  },
+  "latencies": {
+    "ingestion_ms": 41.28,
+    "ocr_ms": 0.0,
+    "nlp_extraction_ms": 7.76,
+    "rag_retrieval_ms": 1.98,
+    "llm_generation_ms": 0.02,
+    "validation_ms": 0.3,
+    "total_pipeline_ms": 51.34
+  },
+  "notes": "Detected selectable text layer (1544 characters). Bypassed OCR."
+}

@@ -1,0 +1,467 @@
+{
+  "success": true,
+  "file_name": "Sample_Diabetic_Lipid_Panel.pdf",
+  "file_type": "digital_pdf",
+  "extraction_method": "direct_digital_extraction (pdfplumber/pypdf)",
+  "ocr_applied": false,
+  "page_count": 1,
+  "raw_text_snippet": "--- Page 1 ---\n\nPatient Name: Robert Miller | Patient ID: PT-2026-8819 | Age / Gender: 54 Years / Male\nReferred By: Dr. Michael Chen, MD | Collection Date: 2026-09-15 | Report Date: 2026-09-15\n\nTest Name / Parameter | Result | Units | Normal Reference\nInterval | Status Flag\nFasting Blood Glucose (FBS) | 142 | mg/dL | 70 - 99 | HIGH\nPostprandial Blood Glucose (PPBS) | 210 | mg/dL | < 140 | HIGH\nGlycated Hemoglobin (HbA1c) | 7.8 | % | < 5.7 | HIGH\nTotal Cholesterol | 245 | mg/dL | < 200 | HIGH\nTriglycerides | 230 | mg/dL | < 150 | HIGH\nHDL Cholesterol | 36 | mg/dL | > 40 | LOW\nLDL Cholesterol | 163 | mg/dL | < 100 | HIGH\nVLDL Cholesterol | 46 | mg/dL | < 30 | HIGH\nSerum Creatinine | 1.1 | mg/dL | 0.7 - 1.3 | NORMAL\nBlood Urea Nitrogen (BUN) | 18 | mg/dL | 7 - 20 | NORMAL\n\nMETROPATH        DIAGNOSTICS       & RESEARCH       CENTER               \n                                                                                    \n               NABH & NABL ACCREDITED DIAGNOSTIC MOLECULAR PATHOLOGY LABORATORY     \n                    108 Medical Center Boulevard, Tech Health City (cid:127) Phone: (800) 555-LABS\n                                                                                    \n                                                                                    \n         Patient Name: Robert Miller Patient ID: PT-2026-8819 Age / Gender: 54 Years / Male\n         Referred By: Dr. Michael Chen, MD Collection Date: 2026-09-15 Report Date: 2026-09-15\n                                                                                    \n                                                                                    \n                                                                                    \n      LABORATORY  TEST RESULTS                                                      \n                                                                                    \n                                                     Normal Reference               \n        T",
+  "record": {
+    "patient_info": {
+      "patient_name": "Robert Miller",
+      "age": "54",
+      "gender": "Male",
+      "report_date": "2026-09-15",
+      "lab_name": "METROPATH        DIAGNOSTICS"
+    },
+    "tests": [
+      {
+        "test_name": "Fasting Blood Glucose (FBS)",
+        "value": "142",
+        "numeric_value": 142.0,
+        "unit": "mg/dL",
+        "reference_range": "70 - 99",
+        "ref_low": 70.0,
+        "ref_high": 99.0,
+        "status": "HIGH",
+        "category": "Diabetes Markers",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "HIGH"
+      },
+      {
+        "test_name": "Postprandial Blood Glucose (PPBS)",
+        "value": "210",
+        "numeric_value": 210.0,
+        "unit": "mg/dL",
+        "reference_range": "< 140",
+        "ref_low": null,
+        "ref_high": 140.0,
+        "status": "HIGH",
+        "category": "Diabetes Markers",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "HIGH"
+      },
+      {
+        "test_name": "Glycated Hemoglobin (HbA1c)",
+        "value": "7.8",
+        "numeric_value": 7.8,
+        "unit": "%",
+        "reference_range": "< 5.7",
+        "ref_low": null,
+        "ref_high": 5.7,
+        "status": "HIGH",
+        "category": "Diabetes Markers",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "HIGH"
+      },
+      {
+        "test_name": "Total Cholesterol",
+        "value": "245",
+        "numeric_value": 245.0,
+        "unit": "mg/dL",
+        "reference_range": "< 200",
+        "ref_low": null,
+        "ref_high": 200.0,
+        "status": "HIGH",
+        "category": "Lipid Profile",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "HIGH"
+      },
+      {
+        "test_name": "Triglycerides",
+        "value": "230",
+        "numeric_value": 230.0,
+        "unit": "mg/dL",
+        "reference_range": "< 150",
+        "ref_low": null,
+        "ref_high": 150.0,
+        "status": "HIGH",
+        "category": "Lipid Profile",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "HIGH"
+      },
+      {
+        "test_name": "HDL Cholesterol",
+        "value": "36",
+        "numeric_value": 36.0,
+        "unit": "mg/dL",
+        "reference_range": "> 40",
+        "ref_low": 40.0,
+        "ref_high": null,
+        "status": "LOW",
+        "category": "Lipid Profile",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "LOW"
+      },
+      {
+        "test_name": "LDL Cholesterol",
+        "value": "163",
+        "numeric_value": 163.0,
+        "unit": "mg/dL",
+        "reference_range": "< 100",
+        "ref_low": null,
+        "ref_high": 100.0,
+        "status": "HIGH",
+        "category": "Lipid Profile",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "HIGH"
+      },
+      {
+        "test_name": "VLDL Cholesterol",
+        "value": "46",
+        "numeric_value": 46.0,
+        "unit": "mg/dL",
+        "reference_range": "< 30",
+        "ref_low": null,
+        "ref_high": 30.0,
+        "status": "HIGH",
+        "category": "Lipid Profile",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "HIGH"
+      },
+      {
+        "test_name": "Serum Creatinine",
+        "value": "1.1",
+        "numeric_value": 1.1,
+        "unit": "mg/dL",
+        "reference_range": "0.7 - 1.3",
+        "ref_low": 0.7,
+        "ref_high": 1.3,
+        "status": "NORMAL",
+        "category": "Kidney Function",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "NORMAL"
+      },
+      {
+        "test_name": "Blood Urea Nitrogen (BUN)",
+        "value": "18",
+        "numeric_value": 18.0,
+        "unit": "mg/dL",
+        "reference_range": "7 - 20",
+        "ref_low": 7.0,
+        "ref_high": 20.0,
+        "status": "NORMAL",
+        "category": "Kidney Function",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "NORMAL"
+      }
+    ],
+    "abnormal_tests": [
+      {
+        "test_name": "Fasting Blood Glucose (FBS)",
+        "value": "142",
+        "numeric_value": 142.0,
+        "unit": "mg/dL",
+        "reference_range": "70 - 99",
+        "ref_low": 70.0,
+        "ref_high": 99.0,
+        "status": "HIGH",
+        "category": "Diabetes Markers",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "HIGH"
+      },
+      {
+        "test_name": "Postprandial Blood Glucose (PPBS)",
+        "value": "210",
+        "numeric_value": 210.0,
+        "unit": "mg/dL",
+        "reference_range": "< 140",
+        "ref_low": null,
+        "ref_high": 140.0,
+        "status": "HIGH",
+        "category": "Diabetes Markers",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "HIGH"
+      },
+      {
+        "test_name": "Glycated Hemoglobin (HbA1c)",
+        "value": "7.8",
+        "numeric_value": 7.8,
+        "unit": "%",
+        "reference_range": "< 5.7",
+        "ref_low": null,
+        "ref_high": 5.7,
+        "status": "HIGH",
+        "category": "Diabetes Markers",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "HIGH"
+      },
+      {
+        "test_name": "Total Cholesterol",
+        "value": "245",
+        "numeric_value": 245.0,
+        "unit": "mg/dL",
+        "reference_range": "< 200",
+        "ref_low": null,
+        "ref_high": 200.0,
+        "status": "HIGH",
+        "category": "Lipid Profile",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "HIGH"
+      },
+      {
+        "test_name": "Triglycerides",
+        "value": "230",
+        "numeric_value": 230.0,
+        "unit": "mg/dL",
+        "reference_range": "< 150",
+        "ref_low": null,
+        "ref_high": 150.0,
+        "status": "HIGH",
+        "category": "Lipid Profile",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "HIGH"
+      },
+      {
+        "test_name": "HDL Cholesterol",
+        "value": "36",
+        "numeric_value": 36.0,
+        "unit": "mg/dL",
+        "reference_range": "> 40",
+        "ref_low": 40.0,
+        "ref_high": null,
+        "status": "LOW",
+        "category": "Lipid Profile",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "LOW"
+      },
+      {
+        "test_name": "LDL Cholesterol",
+        "value": "163",
+        "numeric_value": 163.0,
+        "unit": "mg/dL",
+        "reference_range": "< 100",
+        "ref_low": null,
+        "ref_high": 100.0,
+        "status": "HIGH",
+        "category": "Lipid Profile",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "HIGH"
+      },
+      {
+        "test_name": "VLDL Cholesterol",
+        "value": "46",
+        "numeric_value": 46.0,
+        "unit": "mg/dL",
+        "reference_range": "< 30",
+        "ref_low": null,
+        "ref_high": 30.0,
+        "status": "HIGH",
+        "category": "Lipid Profile",
+        "section": null,
+        "page": 1,
+        "source": "pipe_table",
+        "clinical_note": null,
+        "flag": "HIGH"
+      }
+    ],
+    "medications": [],
+    "findings": [
+      {
+        "observation": "Fasting Blood Glucose (FBS) is elevated at 142 mg/dL (Normal interval: 70 - 99).",
+        "severity": "Moderate",
+        "category": "Diabetes Markers"
+      },
+      {
+        "observation": "Postprandial Blood Glucose (PPBS) is elevated at 210 mg/dL (Normal interval: < 140).",
+        "severity": "Moderate",
+        "category": "Diabetes Markers"
+      },
+      {
+        "observation": "Glycated Hemoglobin (HbA1c) is elevated at 7.8 % (Normal interval: < 5.7).",
+        "severity": "Moderate",
+        "category": "Diabetes Markers"
+      },
+      {
+        "observation": "Total Cholesterol is elevated at 245 mg/dL (Normal interval: < 200).",
+        "severity": "Moderate",
+        "category": "Lipid Profile"
+      },
+      {
+        "observation": "Triglycerides is elevated at 230 mg/dL (Normal interval: < 150).",
+        "severity": "Moderate",
+        "category": "Lipid Profile"
+      },
+      {
+        "observation": "HDL Cholesterol is depressed/low at 36 mg/dL (Normal interval: > 40).",
+        "severity": "Moderate",
+        "category": "Lipid Profile"
+      },
+      {
+        "observation": "LDL Cholesterol is elevated at 163 mg/dL (Normal interval: < 100).",
+        "severity": "Moderate",
+        "category": "Lipid Profile"
+      },
+      {
+        "observation": "VLDL Cholesterol is elevated at 46 mg/dL (Normal interval: < 30).",
+        "severity": "Moderate",
+        "category": "Lipid Profile"
+      }
+    ],
+    "raw_text_length": 4676
+  },
+  "structured_summary": "## 📋 Clinical Overview\n- **Patient**: Robert Miller | **Age**: 54 | **Gender**: Male\n- **Date**: 2026-09-15 | **Diagnostic Lab**: METROPATH        DIAGNOSTICS\n- **Total Tests Evaluated**: 10 parameters across 3 diagnostic panels.\n\n## ⚠️ Key Abnormal Findings\n- **Fasting Blood Glucose (FBS)**: `142 mg/dL` *(Normal Interval: 70 - 99)* — **Flagged HIGH**\n- **Postprandial Blood Glucose (PPBS)**: `210 mg/dL` *(Normal Interval: < 140)* — **Flagged HIGH**\n- **Glycated Hemoglobin (HbA1c)**: `7.8 %` *(Normal Interval: < 5.7)* — **Flagged HIGH**\n- **Total Cholesterol**: `245 mg/dL` *(Normal Interval: < 200)* — **Flagged HIGH**\n- **Triglycerides**: `230 mg/dL` *(Normal Interval: < 150)* — **Flagged HIGH**\n- **HDL Cholesterol**: `36 mg/dL` *(Normal Interval: > 40)* — **Flagged LOW**\n- **LDL Cholesterol**: `163 mg/dL` *(Normal Interval: < 100)* — **Flagged HIGH**\n- **VLDL Cholesterol**: `46 mg/dL` *(Normal Interval: < 30)* — **Flagged HIGH**\n\n## ✅ Normal Parameters Summary\n- Identified 2 parameters within normal physiological limits.\n\n## 🩺 Clinical Considerations\n- Recommend clinical correlation with patient's symptomatology and past medical records.\n- Repeat evaluation of out-of-range parameters as clinically indicated.\n\n---\n*Disclaimer: This summary is generated for informational and organizational assistance and does not constitute a clinical diagnosis or treatment prescription.*",
+  "patient_explanation": "## 👋 The Big Picture\nHere is a simple, clear guide to your recent medical report. Your lab panel reviewed **10 specific measurements**.\nMost parameters look stable, but there are **8 values** that were outside standard reference targets and are worth discussing with your doctor.\n\n## 🔍 Understanding Your Key Results\n### • Fasting Blood Glucose (FBS)\n- **Your Result**: **142 mg/dL** (Standard target: 70 - 99)\n- **What this means**: This value is higher than the typical range.\n- **Why it matters**: Your body balances this parameter closely. Temporary factors such as hydration, diet, exercise, or recent medications can influence this number.\n\n### • Postprandial Blood Glucose (PPBS)\n- **Your Result**: **210 mg/dL** (Standard target: < 140)\n- **What this means**: This value is higher than the typical range.\n- **Why it matters**: Your body balances this parameter closely. Temporary factors such as hydration, diet, exercise, or recent medications can influence this number.\n\n### • Glycated Hemoglobin (HbA1c)\n- **Your Result**: **7.8 %** (Standard target: < 5.7)\n- **What this means**: This value is higher than the typical range.\n- **Why it matters**: Your body balances this parameter closely. Temporary factors such as hydration, diet, exercise, or recent medications can influence this number.\n\n### • Total Cholesterol\n- **Your Result**: **245 mg/dL** (Standard target: < 200)\n- **What this means**: This value is higher than the typical range.\n- **Why it matters**: Your body balances this parameter closely. Temporary factors such as hydration, diet, exercise, or recent medications can influence this number.\n\n### • Triglycerides\n- **Your Result**: **230 mg/dL** (Standard target: < 150)\n- **What this means**: This value is higher than the typical range.\n- **Why it matters**: Your body balances this parameter closely. Temporary factors such as hydration, diet, exercise, or recent medications can influence this number.\n\n### • HDL Cholesterol\n- **Your Result**: **36 mg/dL** (Standard target: > 40)\n- **What this means**: This value is lower than the typical range.\n- **Why it matters**: Your body balances this parameter closely. Temporary factors such as hydration, diet, exercise, or recent medications can influence this number.\n\n### • LDL Cholesterol\n- **Your Result**: **163 mg/dL** (Standard target: < 100)\n- **What this means**: This value is higher than the typical range.\n- **Why it matters**: Your body balances this parameter closely. Temporary factors such as hydration, diet, exercise, or recent medications can influence this number.\n\n### • VLDL Cholesterol\n- **Your Result**: **46 mg/dL** (Standard target: < 30)\n- **What this means**: This value is higher than the typical range.\n- **Why it matters**: Your body balances this parameter closely. Temporary factors such as hydration, diet, exercise, or recent medications can influence this number.\n\n## 🥦 Healthy Everyday Habits\n- Stay well hydrated by drinking adequate water throughout the day.\n- Maintain consistent physical activity (such as 30 minutes of brisk walking).\n- Focus on balanced, fiber-rich meals with fresh vegetables, lean proteins, and whole grains.\n\n## 🗣️ Good Questions for Your Next Doctor's Visit\n- *'What might have caused these specific values to be slightly out of range?'*\n- *'Are there any simple dietary or lifestyle adjustments I should prioritize?'*\n- *'When would you recommend a routine follow-up check to re-test these levels?'*\n\n---\n*Important Reminder: This explanation is designed to help you understand your report, but your doctor knows your complete medical history best. Always discuss these results with your healthcare provider before making any changes.*",
+  "retrieved_context": [
+    {
+      "chunk_id": "kb_diab_02_def",
+      "title": "Fasting Blood Glucose (FBS) - Definition & Normal Range",
+      "category": "Diabetes Markers",
+      "content": "Topic: Fasting Blood Glucose (FBS) (Diabetes Markers)\nNormal Reference Range: Normal: 70 - 99 mg/dL; Impaired Fasting Glucose: 100 - 125 mg/dL; Diabetes: >= 126 mg/dL\nClinical Definition: Measures circulating blood sugar level after an overnight fast of at least 8 to 12 hours.",
+      "relevance_score": 1.347
+    },
+    {
+      "chunk_id": "kb_diab_02_significance",
+      "title": "Fasting Blood Glucose (FBS) - High / Low Causes",
+      "category": "Diabetes Markers",
+      "content": "Topic: Fasting Blood Glucose (FBS) Clinical Significance\nCauses of High / Elevated Levels: Diabetes mellitus, stress response, pancreatitis, Cushing's syndrome, or steroid medications.\nCauses of Low / Decreased Levels: Excessive insulin dose, prolonged starvation, intense exercise without carbohydrate replacement, or insulinoma.",
+      "relevance_score": 1.325
+    },
+    {
+      "chunk_id": "kb_diab_01_def",
+      "title": "Glycated Hemoglobin (HbA1c) - Definition & Normal Range",
+      "category": "Diabetes Markers",
+      "content": "Topic: Glycated Hemoglobin (HbA1c) (Diabetes Markers)\nNormal Reference Range: Normal: < 5.7%; Prediabetes: 5.7% - 6.4%; Diabetes: >= 6.5%\nClinical Definition: HbA1c reflects the percentage of hemoglobin bound to glucose, providing an accurate weighted average of blood glucose concentrations over the past 2 to 3 months.",
+      "relevance_score": 2.066
+    },
+    {
+      "chunk_id": "kb_diab_01_significance",
+      "title": "Glycated Hemoglobin (HbA1c) - High / Low Causes",
+      "category": "Diabetes Markers",
+      "content": "Topic: Glycated Hemoglobin (HbA1c) Clinical Significance\nCauses of High / Elevated Levels: Uncontrolled diabetes mellitus, insulin resistance, metabolic syndrome, or impaired glucose tolerance.\nCauses of Low / Decreased Levels: Hemolytic anemia, recent acute blood loss, or chronic kidney disease with shortened erythrocyte lifespan.",
+      "relevance_score": 1.99
+    },
+    {
+      "chunk_id": "kb_lipid_01_significance",
+      "title": "Lipid Profile & Cholesterol (Total, LDL, HDL, Triglycerides) - High / Low Causes",
+      "category": "Lipid Profile",
+      "content": "Topic: Lipid Profile & Cholesterol (Total, LDL, HDL, Triglycerides) Clinical Significance\nCauses of High / Elevated Levels: High-saturated-fat diet, physical inactivity, genetic hyperlipidemia, hypothyroidism, familial hypercholesterolemia, or diabetes.\nCauses of Low / Decreased Levels: Severe malnutrition, advanced liver disease, or hyperthyroidism.",
+      "relevance_score": 1.267
+    },
+    {
+      "chunk_id": "kb_lipid_01_def",
+      "title": "Lipid Profile & Cholesterol (Total, LDL, HDL, Triglycerides) - Definition & Normal Range",
+      "category": "Lipid Profile",
+      "content": "Topic: Lipid Profile & Cholesterol (Total, LDL, HDL, Triglycerides) (Lipid Profile)\nNormal Reference Range: Total Cholesterol: < 200 mg/dL; LDL: < 100 mg/dL; HDL: > 40 mg/dL (men) / > 50 mg/dL (women); Triglycerides: < 150 mg/dL\nClinical Definition: A comprehensive panel quantifying circulating lipoproteins that contribute to atherosclerosis, coronary artery disease, and stroke.",
+      "relevance_score": 1.136
+    },
+    {
+      "chunk_id": "kb_lipid_01_patient",
+      "title": "Lipid Profile & Cholesterol (Total, LDL, HDL, Triglycerides) - Plain-Language Explanation",
+      "category": "Lipid Profile",
+      "content": "Topic: Lipid Profile & Cholesterol (Total, LDL, HDL, Triglycerides) Patient Understanding\nPatient Explanation: Your lipid profile assesses heart health. LDL is known as 'bad' cholesterol because it builds up plaque in your artery walls. HDL is 'good' cholesterol because it clears excess cholesterol out of your bloodstream. High triglycerides often stem from refined carbohydrates, sugary drinks, or alcohol.\nQuestions to ask Doctor: What is my overall 10-year cardiovascular risk score? | Do I need a cholesterol-lowering medication like Atorvastatin?",
+      "relevance_score": 1.414
+    }
+  ],
+  "validation": {
+    "is_valid": true,
+    "factual_consistency_score": 100.0,
+    "total_data_points_checked": 10,
+    "verified_data_points": 8,
+    "verified_claims": [
+      {
+        "entity": "Fasting Blood Glucose (FBS)",
+        "reported_value": "142 mg/dL",
+        "verified_in_text": "Confirmed match for Fasting Blood Glucose (FBS) value (142)"
+      },
+      {
+        "entity": "Postprandial Blood Glucose (PPBS)",
+        "reported_value": "210 mg/dL",
+        "verified_in_text": "Confirmed match for Postprandial Blood Glucose (PPBS) value (210)"
+      },
+      {
+        "entity": "Glycated Hemoglobin (HbA1c)",
+        "reported_value": "7.8 %",
+        "verified_in_text": "Confirmed match for Glycated Hemoglobin (HbA1c) value (7.8)"
+      },
+      {
+        "entity": "Total Cholesterol",
+        "reported_value": "245 mg/dL",
+        "verified_in_text": "Confirmed match for Total Cholesterol value (245)"
+      },
+      {
+        "entity": "Triglycerides",
+        "reported_value": "230 mg/dL",
+        "verified_in_text": "Confirmed match for Triglycerides value (230)"
+      },
+      {
+        "entity": "HDL Cholesterol",
+        "reported_value": "36 mg/dL",
+        "verified_in_text": "Confirmed match for HDL Cholesterol value (36)"
+      },
+      {
+        "entity": "LDL Cholesterol",
+        "reported_value": "163 mg/dL",
+        "verified_in_text": "Confirmed match for LDL Cholesterol value (163)"
+      },
+      {
+        "entity": "VLDL Cholesterol",
+        "reported_value": "46 mg/dL",
+        "verified_in_text": "Confirmed match for VLDL Cholesterol value (46)"
+      }
+    ],
+    "flagged_claims": [],
+    "audit_notes": "Verified 8 extracted entities. Found 0 potential discrepancies. Overall factual consistency score: 100.0%."
+  },
+  "latencies": {
+    "ingestion_ms": 38.82,
+    "ocr_ms": 0.0,
+    "nlp_extraction_ms": 4.18,
+    "rag_retrieval_ms": 0.96,
+    "llm_generation_ms": 0.02,
+    "validation_ms": 0.22,
+    "total_pipeline_ms": 44.2
+  },
+  "notes": "Detected selectable text layer (1552 characters). Bypassed OCR."
+}

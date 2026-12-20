@@ -7,6 +7,7 @@ interface FileUploaderProps {
   isProcessing: boolean;
   isBackendStarting: boolean;
   currentFilename?: string;
+  serviceStatus: 'checking' | 'ready' | 'unavailable';
 }
 
 const SAMPLE_REPORTS = [
@@ -32,7 +33,8 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
   onSelectSample,
   isProcessing,
   isBackendStarting,
-  currentFilename
+  currentFilename,
+  serviceStatus
 }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -67,6 +69,9 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
         <button className="site-button" type="button" onClick={() => fileInputRef.current?.click()} disabled={isProcessing}>
           Choose file
         </button>
+        <p role="status" className={serviceStatus === 'ready' ? 'text-emerald-700' : 'text-slate-600'}>
+          {serviceStatus === 'ready' ? 'Live service ready' : serviceStatus === 'checking' ? 'Checking live service…' : 'Live service unavailable or waking up'}
+        </p>
         {isProcessing && (
           <div className="upload-status" role="status">
             <LoaderCircle size={16} aria-hidden="true" />
@@ -77,7 +82,7 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
 
       <section id="samples" className="sample-library" aria-labelledby="samples-title">
         <h3 id="samples-title">Sample library</h3>
-        <p>Pick a report to try the full analysis.</p>
+        <p>Open a saved analysis instantly, then run the live pipeline when available.</p>
         <div className="sample-list">
           {SAMPLE_REPORTS.map((sample) => {
             const isSelected = currentFilename === sample.filename;
