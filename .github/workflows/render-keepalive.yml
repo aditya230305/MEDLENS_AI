@@ -1,0 +1,56 @@
+name: Render demo keepalive
+
+on:
+  schedule:
+    # Every ten minutes, 09:01–16:51 IST daily.
+    - cron: '1,11,21,31,41,51 9-16 * * *'
+      timezone: Asia/Kolkata
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: render-demo-keepalive
+  cancel-in-progress: false
+
+jobs:
+  health-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Wake and verify both Render backends
+        shell: bash
+        run: |
+          # A delayed scheduled run should still stay within the approved hours.
+          hour=$(TZ=Asia/Kolkata date +%H)
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" ]] && (( 10#$hour < 9 || 10#$hour >= 17 )); then
+            echo "Outside the daily keepalive window."
+            exit 0
+          fi
+
+          check_health() {
+            local name="$1"
+            local url="$2"
+            local response
+            for attempt in 1 2 3 4 5; do
+              if response=$(curl --fail --silent --show-error --connect-timeout 8 --max-time 20 "$url") &&
+                 jq -e '.status == "healthy" or .status == "ok"' <<< "$response" >/dev/null; then
+                echo "$name: healthy"
+                return 0
+              fi
+              echo "$name: attempt $attempt did not return a healthy response"
+              if (( attempt < 5 )); then sleep 5; fi
+            done
+            echo "::error::$name did not become healthy"
+            return 1
+          }
+
+          check_health "MedLens AI" "https://medlens-ai-icu1.onrender.com/api/health" &
+          medlens_pid=$!
+          check_health "ReproForge" "https://reproforge-api.onrender.com/health" &
+          reproforge_pid=$!
+
+          status=0
+          wait "$medlens_pid" || status=1
+          wait "$reproforge_pid" || status=1
+          exit "$status"
