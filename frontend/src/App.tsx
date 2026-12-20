@@ -201,10 +201,10 @@ export const App: React.FC = () => {
     }
   };
 
-  const handleFileUpload = (file: File) => {
+  const handleFileUpload = (file: File, localOnly: boolean) => {
     const body = new FormData();
     body.append('file', file);
-    void processReport('/api/process-upload', body);
+    void processReport(localOnly ? '/api/process-upload?local_only=true' : '/api/process-upload', body);
   };
 
   return (

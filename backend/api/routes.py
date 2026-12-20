@@ -19,7 +19,7 @@ from backend.rag.retriever import (
     retrieve_context_for_query,
     format_chunks_for_prompt
 )
-from backend.llm.gemini_client import get_gemini_client
+from backend.llm.gemini_client import GeminiMedicalClient, get_gemini_client
 from backend.validation.guardrail import validate_generated_content
 from backend.evaluation.latency_tracker import LatencyTracker
 from backend.evaluation.metrics_store import (
@@ -41,7 +41,7 @@ TEMP_UPLOAD_DIR = Path(__file__).resolve().parent.parent / "data" / "temp_upload
 TEMP_UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 
-def execute_pipeline(file_path: Path, original_filename: str) -> ProcessReportResponse:
+def execute_pipeline(file_path: Path, original_filename: str, *, local_only: bool = False) -> ProcessReportResponse:
     """
     Executes the full end-to-end 6-stage MedLens AI pipeline:
     1. Ingestion / Route
@@ -71,7 +71,7 @@ def execute_pipeline(file_path: Path, original_filename: str) -> ProcessReportRe
 
     # Stage 3: Medical NLP Extraction
     tracker.start("nlp_extraction")
-    gemini = get_gemini_client()
+    gemini = GeminiMedicalClient(local_only=True) if local_only else get_gemini_client()
     record = extract_medical_entities_hybrid(raw_text, gemini)
     tracker.stop("nlp_extraction")
 
@@ -125,7 +125,7 @@ def execute_pipeline(file_path: Path, original_filename: str) -> ProcessReportRe
 
 
 @router.post("/process-upload", response_model=ProcessReportResponse)
-async def process_uploaded_report(file: UploadFile = File(...)):
+def process_uploaded_report(file: UploadFile = File(...), local_only: bool = False):
     """Receives a user-uploaded PDF or image report and processes it through the pipeline."""
     ext = Path(file.filename).suffix.lower()
     temp_file = TEMP_UPLOAD_DIR / f"{uuid.uuid4().hex}_{file.filename}"
@@ -134,7 +134,7 @@ async def process_uploaded_report(file: UploadFile = File(...)):
         with open(temp_file, "wb") as buffer:
             shutil.copyfileobj(file.file, buffer)
 
-        result = execute_pipeline(temp_file, file.filename)
+        result = execute_pipeline(temp_file, file.filename, local_only=local_only)
         return result
     finally:
         # Clean up temp file
@@ -143,17 +143,17 @@ async def process_uploaded_report(file: UploadFile = File(...)):
 
 
 @router.post("/process-sample/{sample_filename}", response_model=ProcessReportResponse)
-async def process_sample_report(sample_filename: str):
+def process_sample_report(sample_filename: str, local_only: bool = False):
     """Processes a pre-packaged sample medical report for instant viva demonstration."""
     sample_path = SAMPLE_REPORTS_DIR / sample_filename
     if not sample_path.exists():
         raise HTTPException(status_code=404, detail=f"Sample report '{sample_filename}' not found.")
 
-    return execute_pipeline(sample_path, sample_filename)
+    return execute_pipeline(sample_path, sample_filename, local_only=local_only)
 
 
 @router.post("/qa", response_model=QAResponse)
-async def answer_patient_question(req: QARequest):
+def answer_patient_question(req: QARequest):
     """Answers patient follow-up question grounded strictly in their report and RAG knowledge."""
     gemini = get_gemini_client()
     retrieved_chunks = retrieve_context_for_query(req.question, req.record, top_k=3)

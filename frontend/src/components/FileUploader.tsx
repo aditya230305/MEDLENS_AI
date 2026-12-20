@@ -1,8 +1,8 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { UploadCloud, FileText, CheckCircle2, ArrowUpRight, LoaderCircle } from 'lucide-react';
 
 interface FileUploaderProps {
-  onFileUpload: (file: File) => void;
+  onFileUpload: (file: File, localOnly: boolean) => void;
   onSelectSample: (sampleFilename: string) => void;
   isProcessing: boolean;
   isBackendStarting: boolean;
@@ -37,6 +37,7 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
   serviceStatus
 }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [localOnly, setLocalOnly] = useState(false);
 
   return (
     <div className="ingestion-grid">
@@ -48,7 +49,7 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
         onDrop={(event) => {
           event.preventDefault();
           const file = event.dataTransfer.files[0];
-          if (file && !isProcessing) onFileUpload(file);
+          if (file && !isProcessing) onFileUpload(file, localOnly);
         }}
       >
         <input
@@ -58,7 +59,7 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
           onChange={(event) => {
             const file = event.currentTarget.files?.[0];
             event.currentTarget.value = '';
-            if (file && !isProcessing) onFileUpload(file);
+            if (file && !isProcessing) onFileUpload(file, localOnly);
           }}
           disabled={isProcessing}
           hidden
@@ -69,6 +70,10 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
         <button className="site-button" type="button" onClick={() => fileInputRef.current?.click()} disabled={isProcessing}>
           Choose file
         </button>
+        <label className="flex items-center gap-2 mt-3 text-sm text-slate-700">
+          <input type="checkbox" checked={localOnly} disabled={isProcessing} onChange={event => setLocalOnly(event.target.checked)} />
+          Quick analysis (local engine)
+        </label>
         <p role="status" className={serviceStatus === 'ready' ? 'text-emerald-700' : 'text-slate-600'}>
           {serviceStatus === 'ready' ? 'Live service ready' : serviceStatus === 'checking' ? 'Checking live service…' : 'Live service unavailable or waking up'}
         </p>

@@ -33,15 +33,21 @@ logger = logging.getLogger(__name__)
 
 
 class GeminiMedicalClient:
-    def __init__(self, api_key: Optional[str] = None, model_name: Optional[str] = None):
-        self.api_key = api_key or GEMINI_API_KEY or os.getenv("GEMINI_API_KEY", "").strip()
+    def __init__(self, api_key: Optional[str] = None, model_name: Optional[str] = None, *, local_only: bool = False):
+        self.api_key = "" if local_only else (api_key or GEMINI_API_KEY or os.getenv("GEMINI_API_KEY", "").strip())
         self.model_name = model_name or GEMINI_MODEL or "gemini-3.5-flash"
-        self.fallback_models = [self.model_name, "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash"]
+        self.fallback_models = list(dict.fromkeys([self.model_name, "gemini-3.5-flash-lite"]))
         self._client = None
 
         if self.api_key:
             try:
-                self._client = genai.Client(api_key=self.api_key)
+                self._client = genai.Client(
+                    api_key=self.api_key,
+                    http_options=types.HttpOptions(
+                        timeout=8_000,
+                        retry_options=types.HttpRetryOptions(attempts=1),
+                    ),
+                )
             except Exception as e:
                 logger.error(f"Failed to initialize Gemini Client: {e}")
                 self._client = None
@@ -190,7 +196,7 @@ class GeminiMedicalClient:
             )
         except Exception as e:
             logger.error(f"Gemini API error in Q&A: {e}")
-            return f"Error communicating with Gemini API: {str(e)}"
+            return "The live AI service is temporarily unavailable. Please try again."
 
     def extract_structured_entities(self, raw_text: str) -> Optional[StructuredMedicalRecord]:
         """Uses Gemini to extract structured entities in strict JSON schema."""
@@ -261,7 +267,7 @@ REPORT TEXT:
             for t in record.abnormal_tests:
                 lines.append(f"- **{t.test_name}**: `{t.value} {t.unit}` *(Normal Interval: {t.reference_range})* — **Flagged {t.status.value}**")
         else:
-            lines.append("- All analyzed laboratory parameters reside within established baseline reference intervals.")
+            lines.append("- No extracted result was flagged as abnormal. Missing or inconclusive values still need review.")
 
         lines.extend([
             "",
@@ -287,9 +293,9 @@ REPORT TEXT:
         ])
 
         if err_msg:
-            lines.insert(0, f"> ℹ️ *Generated via Rule-Based Clinical Engine (Gemini API Notice: {err_msg})*\n")
+            lines.insert(0, "> ℹ️ *Generated via the local clinical engine because Gemini was unavailable.*\n")
         elif not self.api_key:
-            lines.insert(0, "> ℹ️ *Generated via Built-in Clinical Engine. Add your `GEMINI_API_KEY` to `.env` to enable Gemini 2.5 Flash generations.*\n")
+            lines.insert(0, "> ℹ️ *Generated via the local clinical engine.*\n")
 
         return "\n".join(lines)
 
@@ -301,17 +307,20 @@ REPORT TEXT:
         ]
 
         if record.abnormal_tests:
-            lines.append(f"Most parameters look stable, but there are **{len(record.abnormal_tests)} values** that were outside standard reference targets and are worth discussing with your doctor.\n")
+            lines.append(f"The extracted report contains **{len(record.abnormal_tests)} flagged values** worth discussing with your doctor.\n")
             lines.append("## 🔍 Understanding Your Key Results")
             for t in record.abnormal_tests:
                 direction = "higher" if "HIGH" in t.status.value else "lower"
                 lines.append(f"### • {t.test_name}")
                 lines.append(f"- **Your Result**: **{t.value} {t.unit}** (Standard target: {t.reference_range})")
-                lines.append(f"- **What this means**: This value is {direction} than the typical range.")
+                if "HIGH" in t.status.value or "LOW" in t.status.value:
+                    lines.append(f"- **What this means**: The extracted value is {direction} than the reported reference range.")
+                else:
+                    lines.append(f"- **What this means**: The extracted result was flagged {t.status.value}.")
                 lines.append(f"- **Why it matters**: Your body balances this parameter closely. Temporary factors such as hydration, diet, exercise, or recent medications can influence this number.")
                 lines.append("")
         else:
-            lines.append("Great news! All of your lab results evaluated in this report fall squarely within standard healthy reference ranges.\n")
+            lines.append("No extracted result was flagged as abnormal. Review the original report for missing or unclear measurements.\n")
 
         lines.extend([
             "## 🥦 Healthy Everyday Habits",
@@ -329,9 +338,9 @@ REPORT TEXT:
         ])
 
         if err_msg:
-            lines.insert(0, f"> ℹ️ *Generated via Built-in Plain Language Engine (Gemini Notice: {err_msg})*\n")
+            lines.insert(0, "> ℹ️ *Generated via the local explanation engine because Gemini was unavailable.*\n")
         elif not self.api_key:
-            lines.insert(0, "> ℹ️ *Generated via Built-in Plain Language Engine. Add your `GEMINI_API_KEY` in `.env` for generative LLM explanations.*\n")
+            lines.insert(0, "> ℹ️ *Generated via the local explanation engine.*\n")
 
         return "\n".join(lines)
 
